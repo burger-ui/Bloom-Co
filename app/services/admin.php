@@ -1,0 +1,237 @@
+<?php
+declare(strict_types=1);
+
+function adminEscape($value): string
+{
+    return siteEscape((string)$value);
+}
+
+function adminInput(array $input, string $key): string
+{
+    $value = $input[$key] ?? '';
+    if (!is_string($value)) {
+        throw new InvalidArgumentException('The submitted form contains an invalid field.');
+    }
+    return trim($value);
+}
+
+function adminNextOrderStatus(string $status): ?string
+{
+    return match ($status) {
+        'Pending', 'Confirmed' => 'Preparing',
+        'Preparing' => 'Out for Delivery',
+        'Out for Delivery' => 'Delivered',
+        default => null,
+    };
+}
+
+function adminAdvanceOrder(PDO $pdo, array $input): string
+{
+    $id = filter_var(adminInput($input, 'id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $current = adminInput($input, 'current_status');
+    $next = adminNextOrderStatus($current);
+    if ($id === false || $next === null) {
+        throw new InvalidArgumentException('Choose a valid order update.');
+    }
+    $advance = $pdo->prepare('UPDATE orders SET status = ? WHERE id = ? AND status = ?');
+    $advance->execute([$next, $id, $current]);
+    if ($advance->rowCount() !== 1) {
+        throw new InvalidArgumentException('The order changed. Review its latest status and try again.');
+    }
+    $lookup = $pdo->prepare('SELECT o.order_number, o.fulfillment, COALESCE(o.contact_email, u.email) AS email
+                             FROM orders o LEFT JOIN users u ON u.id = o.user_id WHERE o.id = ?');
+    $lookup->execute([$id]);
+    $order = $lookup->fetch(PDO::FETCH_ASSOC);
+    $label = checkoutStatusLabel($next, $order['fulfillment'] ?? 'Delivery');
+    if ($order && $order['email']) {
+        bloomcoSendMail($order['email'], 'BloomCo order update',
+            "Order {$order['order_number']} is now {$label}. Use your order number and email on the Track Order page.");
+    }
+    return $label;
+}
+
+function adminUpdatePayment(PDO $pdo, array $input): void
+{
+    $id = filter_var(adminInput($input, 'id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $current = adminInput($input, 'current_payment');
+    $next = adminInput($input, 'payment_status');
+    $allowed = ['Pending' => ['Paid', 'Failed'], 'Failed' => ['Pending'], 'Paid' => ['Refunded']];
+    if ($id === false || !in_array($next, $allowed[$current] ?? [], true)) {
+        throw new InvalidArgumentException('Choose a valid payment update.');
+    }
+    $update = $pdo->prepare('UPDATE orders SET payment_status = ? WHERE id = ? AND payment_status = ?');
+    $update->execute([$next, $id, $current]);
+    if ($update->rowCount() !== 1) {
+        throw new InvalidArgumentException('The payment record changed. Review its current status and try again.');
+    }
+}
+
+function adminConfigureCheckout(PDO $pdo, string $action, array $input): void
+{
+    if ($action === 'checkout_promo') {
+        $code = strtoupper(adminInput($input, 'code'));
+        $percent = filter_var(adminInput($input, 'percent'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 100]]);
+        $active = adminInput($input, 'active') === '1' ? 1 : 0;
+        if (!preg_match('/\A[A-Z0-9_-]{1,32}\z/', $code) || $percent === false) {
+            throw new InvalidArgumentException('Enter a promo code and a percentage from 1 to 100.');
+        }
+        $pdo->prepare('INSERT INTO promo_codes (code, percent_off, is_active) VALUES (?, ?, ?)
+                       ON DUPLICATE KEY UPDATE percent_off = ?, is_active = ?')
+            ->execute([$code, $percent, $active, $percent, $active]);
+        return;
+    }
+
+    $date = adminInput($input, 'date');
+    $parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+    if (!$parsed || $parsed->format('Y-m-d') !== $date || $date < checkoutNow()->format('Y-m-d')) {
+        throw new InvalidArgumentException('Choose today or a future date.');
+    }
+    if ($action === 'checkout_blackout') {
+        $sql = adminInput($input, 'blocked') === '1'
+            ? 'INSERT INTO fulfillment_blackouts (blackout_date) VALUES (?) ON DUPLICATE KEY UPDATE blackout_date = blackout_date'
+            : 'DELETE FROM fulfillment_blackouts WHERE blackout_date = ?';
+        $pdo->prepare($sql)->execute([$date]);
+        return;
+    }
+
+    $slot = adminInput($input, 'slot');
+    $capacity = filter_var(adminInput($input, 'capacity'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 500]]);
+    if (!isset(CHECKOUT_SLOTS[$slot]) || $capacity === false) {
+        throw new InvalidArgumentException('Choose a time slot and enter a capacity from 0 to 500.');
+    }
+    $pdo->prepare('INSERT INTO fulfillment_slots (fulfillment_date, slot_code, capacity) VALUES (?, ?, ?)
+                   ON DUPLICATE KEY UPDATE capacity = ?')->execute([$date, $slot, $capacity, $capacity]);
+}
+
+function adminStock(string $value): ?int
+{
+    if ($value === '') {
+        return null;
+    }
+    $quantity = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 4294967295]]);
+    if ($quantity === false) {
+        throw new InvalidArgumentException('Stock must be a whole number from 0 to 4,294,967,295, or blank.');
+    }
+    return $quantity;
+}
+
+function adminSaveProduct(PDO $pdo, array $input, array $fields): void
+{
+    $id = filter_var(adminInput($input, 'id'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]);
+    if ($id === false) {
+        throw new InvalidArgumentException('Select a valid product.');
+    }
+
+    $values = [];
+    foreach ($fields as $key => [$label, $maxLength]) {
+        $value = adminInput($input, $key);
+        if ($value === '' || mb_strlen($value, 'UTF-8') > $maxLength) {
+            throw new InvalidArgumentException("$label must contain 1 to $maxLength characters.");
+        }
+        $values[$key] = $value;
+    }
+    if (!preg_match('/\A[0-9]{1,8}(?:\.[0-9]{1,2})?\z/', $values['price_php'])) {
+        throw new InvalidArgumentException('Enter a nonnegative price with up to two decimal places.');
+    }
+    $sale = adminInput($input, 'sale_price_php');
+    if ($sale !== '' && (!preg_match('/\A[0-9]{1,8}(?:\.[0-9]{1,2})?\z/', $sale)
+        || (float)$sale >= (float)$values['price_php'])) {
+        throw new InvalidArgumentException('Sale price must be nonnegative and lower than the regular price.');
+    }
+    $values['sale_price_php'] = $sale === '' ? null : $sale;
+    foreach (['is_featured', 'is_best_seller', 'is_florist_pick', 'available_tomorrow'] as $flag) {
+        $values[$flag] = (int)(adminInput($input, $flag) === '1');
+    }
+    if (!isSiteImagePath($values['image_path'])) {
+        throw new InvalidArgumentException('Enter an image path in images/ or an HTTPS image URL.');
+    }
+
+    $stock = adminStock(adminInput($input, 'stock_quantity'));
+    $active = adminInput($input, 'is_active') === '1' ? 1 : 0;
+    $values += ['stock_quantity' => $stock, 'is_active' => $active];
+
+    if ($id === 0) {
+        $statement = $pdo->prepare('INSERT INTO products
+            (name, occasion, flower_type, product_type, tag, subtitle, care_instructions, price_php, sale_price_php,
+             image_path, stock_quantity, is_active, is_featured, is_best_seller, is_florist_pick, available_tomorrow)
+            VALUES (:name, :occasion, :flower_type, :product_type, :tag, :subtitle, :care_instructions, :price_php, :sale_price_php,
+                    :image_path, :stock_quantity, :is_active, :is_featured, :is_best_seller, :is_florist_pick, :available_tomorrow)');
+        $statement->execute($values);
+        return;
+    }
+
+    $previousStock = adminStock(adminInput($input, 'previous_stock'));
+    $pdo->beginTransaction();
+    try {
+        $statement = $pdo->prepare('SELECT stock_quantity FROM products WHERE id = ? FOR UPDATE');
+        $statement->execute([$id]);
+        $product = $statement->fetch(PDO::FETCH_ASSOC);
+        if (!$product) {
+            throw new InvalidArgumentException('This product no longer exists.');
+        }
+
+        $currentStock = $product['stock_quantity'] === null ? null : (int)$product['stock_quantity'];
+        if ($stock !== $previousStock && $currentStock !== $previousStock) {
+            throw new InvalidArgumentException('Stock changed while this form was open. Review the latest quantity and try again.');
+        }
+        $values['stock_quantity'] = $stock === $previousStock ? $currentStock : $stock;
+        $values['id'] = $id;
+        $statement = $pdo->prepare('UPDATE products
+            SET name = :name, occasion = :occasion, flower_type = :flower_type, product_type = :product_type,
+                tag = :tag, subtitle = :subtitle, sale_price_php = :sale_price_php,
+                care_instructions = :care_instructions, price_php = :price_php, image_path = :image_path,
+                stock_quantity = :stock_quantity, is_active = :is_active, is_featured = :is_featured,
+                is_best_seller = :is_best_seller, is_florist_pick = :is_florist_pick, available_tomorrow = :available_tomorrow
+            WHERE id = :id');
+        $statement->execute($values);
+        $pdo->commit();
+    } catch (Throwable $exception) {
+        $pdo->rollBack();
+        throw $exception;
+    }
+}
+
+function adminSaveSettings(PDO $pdo, array $settings, array $definitions): void
+{
+    $values = [];
+    foreach ($definitions as $key => $definition) {
+        if (!array_key_exists($key, $settings)) {
+            throw new InvalidArgumentException('The form is incomplete. Reload the dashboard and try again.');
+        }
+        $value = adminInput($settings, $key);
+        $type = $definition['type'];
+        if ($type === 'color' && !preg_match('/\A#[0-9a-fA-F]{6}\z/', $value)) {
+            throw new InvalidArgumentException('Choose a valid color for ' . $definition['label'] . '.');
+        }
+        if ($type === 'image' && !isSiteImagePath($value)) {
+            throw new InvalidArgumentException($definition['label'] . ' requires an image path in images/ or an HTTPS image URL.');
+        }
+        if ($type === 'url' && $value !== '' && (!str_starts_with($value, 'https://') || !filter_var($value, FILTER_VALIDATE_URL))) {
+            throw new InvalidArgumentException($definition['label'] . ' requires a valid HTTPS URL.');
+        }
+        if ($type === 'money' && !preg_match('/\A[0-9]{1,8}(?:\.[0-9]{1,2})?\z/', $value)) {
+            throw new InvalidArgumentException($definition['label'] . ' must be a nonnegative amount with up to two decimal places.');
+        }
+        if ($type === 'select' && !array_key_exists($value, $definition['options'])) {
+            throw new InvalidArgumentException('Choose a valid option for ' . $definition['label'] . '.');
+        }
+        $maxLength = $type === 'textarea' ? 2000 : 255;
+        if (mb_strlen($value, 'UTF-8') > $maxLength) {
+            throw new InvalidArgumentException($definition['label'] . " must be $maxLength characters or fewer.");
+        }
+        $values[$key] = $value;
+    }
+
+    $pdo->beginTransaction();
+    try {
+        $statement = $pdo->prepare('INSERT INTO site_settings (setting_key, setting_value)
+            VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?');
+        foreach ($values as $key => $value) {
+            $statement->execute([$key, $value, $value]);
+        }
+        $pdo->commit();
+    } catch (Throwable $exception) {
+        $pdo->rollBack();
+        throw $exception;
+    }
+}
