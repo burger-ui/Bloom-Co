@@ -1,0 +1,9 @@
+# XAMPP subdirectory mount. Use public/ as DocumentRoot on hosted deployments.
+Options -Indexes -MultiViews
+RewriteEngine On
+
+RewriteRule ^$ public/index.php [END]
+RewriteRule ^((?:index|about|products|contact|login|logout|signup|reset_password|account|track|receipt|admin|payment|cart|checkout_quote|newsletter|review)\.php)$ public/$1 [END]
+RewriteRule ^(assets/css/(?:style|storefront|catalog|customer-account|bloomco-ui|admin)\.css|assets/js/(?:script|store-ui|checkout|account|auth|admin)\.js)$ public/$1 [END]
+RewriteRule ^(images/(?:[a-z0-9_-]+/)*[a-z0-9_.-]+\.(?:avif|gif|jpe?g|png|webp))$ public/$1 [END,NC]
+RewriteRule ^ - [R=404,L]
