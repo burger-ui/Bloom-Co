@@ -18,7 +18,7 @@
         <p class="account-welcome">Welcome back, <?= siteEscape($user['full_name']) ?>.</p>
         <div class="account-masthead-actions">
           <a href="products.php" class="account-secondary-button">Continue shopping</a>
-          <a href="track.php" class="account-cover-link">Track a guest order</a>
+          <a href="#orders" class="account-cover-link">My orders</a>
         </div>
       </div>
       <img class="account-cover-photo" src="<?= siteText('home_image') ?>" alt="">

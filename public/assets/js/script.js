@@ -170,7 +170,7 @@ function saveBag(items) {
   }
 }
 
-let bag = loadBag();
+const bag = loadBag();
 const occasionParam = urlParams.get("occasion");
 let selectedOccasion = legacyOccasions[occasionParam] ?? occasionParam;
 let searchTerm = urlParams.get("q") ?? "";
@@ -180,13 +180,17 @@ let specialFilter = urlParams.get("special") ?? "";
 let availability = urlParams.get("availability") ?? "";
 let sortOrder = urlParams.get("sort") ?? "";
 let pageIndex = 0;
-const perPage = 4;
+const onHome = document.body.dataset.page === "home";
+const compactCatalog = matchMedia("(max-width: 760px)");
 
 const bestsellerGrid = document.getElementById("bestsellerGrid");
 const featuredGrid = document.getElementById("featuredGrid");
 const saleGrid = document.getElementById("saleGrid");
 const catalogFilters = document.getElementById("catalogFilters");
 const catalogResultCount = document.getElementById("catalogResultCount");
+const catalogFilterCount = document.getElementById("catalogFilterCount");
+const filterDisclosure = document.getElementById("shopFilterDisclosure");
+const filterToggle = document.getElementById("shopFilterToggle");
 const cartCount = document.getElementById("cartCount");
 const drawerList = document.getElementById("drawerList");
 const drawerTotal = document.getElementById("drawerTotal");
@@ -194,10 +198,19 @@ const cartDrawer = document.getElementById("cartDrawer");
 const cartBtn = document.getElementById("cartBtn");
 const placeOrderBtn = document.getElementById("placeOrderBtn");
 const bouquetDialog = document.getElementById("bouquetDialog");
+const bagUndo = document.getElementById("bagUndo");
+const bagUndoMessage = document.getElementById("bagUndoMessage");
+const bagUndoButton = document.getElementById("bagUndoButton");
+let lastRemoved;
 
 function bouquetPrice(item) {
   return formatPeso(item.price) + (item.onSale
     ? ` <s class="catalog-regular-price">${formatPeso(item.regularPrice)}</s>` : "");
+}
+
+function bouquetStockLabel(item) {
+  if (item.stock === 0) return "Sold out";
+  return item.stock == null ? "In stock" : `${item.stock.toLocaleString("en-PH")} in stock`;
 }
 
 function wishlistForm(item) {
@@ -210,29 +223,32 @@ function wishlistForm(item) {
 }
 
 function catalogCard(item) {
-  const badges = [
+  const badge = item.stock === 0 ? null : [
+    item.availableTomorrow && "Available Tomorrow",
     item.onSale && "Sale",
     item.bestSeller && "Best Seller",
     item.floristPick && "Florist Pick",
-    item.stock === 0 ? "Sold Out" : item.availableTomorrow && "Available Tomorrow",
-  ].filter(Boolean);
+  ].find(Boolean);
+  const quantity = bag.find((line) => line.id === item.id)?.qty ?? 0;
   return `
         <article class="bestseller-card">
           <div>
-            <button class="bestseller-blob bouquet-photo" type="button" data-bouquet="${item.id}" aria-haspopup="dialog" aria-label="Quick view: ${escapeHtml(item.name)}">
-              <img src="${escapeHtml(item.img)}" alt="" loading="lazy" />
-              <span class="bouquet-photo-label">Quick view</span>
-            </button>
-            <div class="catalog-badges">${(badges.length ? badges : [item.tag]).map((badge) =>
-              `<span class="stem-tag" data-badge="${escapeHtml(badge)}">${escapeHtml(badge)}</span>`).join("")}</div>
-            <h3 class="bestseller-name">${escapeHtml(item.name)}</h3>
-            <div class="bestseller-sub">${escapeHtml(item.subtitle)}</div>
-          </div>
-          <div>
+            <h3 class="bouquet-card-heading">
+              <button class="bouquet-details" type="button" data-bouquet="${item.id}" aria-haspopup="dialog" aria-label="Quick view: ${escapeHtml(item.name)}">
+                <span class="bestseller-blob bouquet-photo"><img src="${escapeHtml(item.img)}" alt="" loading="lazy" /></span>
+                <span class="bestseller-name">${escapeHtml(item.name)}</span>
+              </button>
+            </h3>
             <div class="bestseller-price">${bouquetPrice(item)}</div>
-            <button class="add-to-cart-btn" type="button" data-add-bouquet="${item.id}" aria-label="${item.stock === 0 ? "Sold out" : `Add to bag: ${escapeHtml(item.name)}`}" ${item.stock === 0 ? "disabled" : ""}>
-              <span>${item.stock === 0 ? "Sold out" : "Add to bag"}</span>
-            </button>
+            <p class="catalog-stock" ${item.stock === 0 ? "data-sold-out" : ""}>${bouquetStockLabel(item)}</p>
+            ${badge ? `<div class="catalog-badges"><span class="stem-tag" data-badge="${badge}">${badge}</span></div>` : ""}
+          </div>
+          <div class="catalog-card-actions">
+            <button class="add-to-cart-btn" type="button" data-add-bouquet="${item.id}" aria-label="Add to bag: ${escapeHtml(item.name)}" ${item.stock === 0 ? "disabled" : ""}>Add to bag</button>
+            <div class="catalog-bag-state" data-bag-state="${item.id}" ${quantity ? "" : "hidden"}>
+              <span>${quantity} in bag</span>
+              <button type="button" class="view-all-link" data-view-bag>View bag</button>
+            </div>
           </div>
         </article>`;
 }
@@ -261,6 +277,7 @@ function openBouquet(item, trigger) {
       <img class="bouquet-preview-photo" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}">
       <div>
         <p class="bestseller-price">${bouquetPrice(item)}</p>
+        <p class="catalog-stock" ${item.stock === 0 ? "data-sold-out" : ""}>${bouquetStockLabel(item)}</p>
         <p>${escapeHtml(item.subtitle)}</p>
         <p class="care-tip"><strong>Care instructions</strong><br>${escapeHtml(item.care)}</p>
         ${item.availableTomorrow && item.stock !== 0 ? "<p>Available from tomorrow</p>" : ""}
@@ -291,7 +308,7 @@ function openBouquet(item, trigger) {
   });
   bouquetDialog.querySelector("[data-preview-bag]").addEventListener("click", () => {
     bouquetDialog.close();
-    openStoreBag();
+    openStoreBag(bouquetTrigger);
   });
   bouquetDialog.showModal();
 }
@@ -331,7 +348,6 @@ const catalogSort = {
 
 function renderBouquets() {
   if (!bestsellerGrid) return;
-  const onHome = document.body.dataset.page === "home";
   const q = searchTerm.trim().toLowerCase();
   const list = BLOOMCO_BOUQUETS.filter((item) =>
     (!selectedOccasion || item.occasion === selectedOccasion) &&
@@ -347,13 +363,19 @@ function renderBouquets() {
   );
   if (Object.hasOwn(catalogSort, sortOrder)) list.sort(catalogSort[sortOrder]);
   if (onHome && !selectedOccasion && !q) list.sort(catalogSort.best);
-  const slice = !onHome || selectedOccasion || q ? list : list.slice(pageIndex * perPage, (pageIndex + 1) * perPage);
+  const perPage = compactCatalog.matches ? 2 : 4;
+  const isPaged = onHome && !selectedOccasion && !q;
+  const slice = isPaged ? list.slice(pageIndex * perPage, (pageIndex + 1) * perPage) : list;
   const hasFilters = Boolean(catalogFilters && (q || selectedOccasion || flowerType || productType || specialFilter || availability));
   renderCatalogGrid(bestsellerGrid, slice, hasFilters ? "No bouquets match your filters" : "No bouquets here yet", hasFilters);
   if (catalogResultCount) catalogResultCount.textContent = `${list.length} ${list.length === 1 ? "result" : "results"}`;
   for (const control of ["prevPageBtn", "nextPageBtn"]) {
     const button = document.getElementById(control);
-    if (button) button.hidden = list.length <= perPage;
+    if (button) button.hidden = !isPaged || list.length <= perPage;
+  }
+  if (catalogFilterCount) {
+    const activeFilters = [selectedOccasion, flowerType, productType, specialFilter, availability].filter(Boolean).length;
+    catalogFilterCount.textContent = activeFilters ? ` (${activeFilters})` : "";
   }
   const filterTags = document.getElementById("catalogActiveFilters");
   if (filterTags && catalogFilters) {
@@ -370,9 +392,8 @@ function renderBouquets() {
       chip.addEventListener("click", () => {
         field.value = "";
         field.dispatchEvent(new Event("input", { bubbles: true }));
-        const disclosure = document.getElementById("shopFilterDisclosure");
-        if (!disclosure?.contains(field) || disclosure.open) field.focus();
-        else disclosure.querySelector("summary").focus();
+        if (filterDisclosure.hidden && filterDisclosure.contains(field)) filterToggle.focus();
+        else field.focus();
       });
       return [chip];
     }));
@@ -382,20 +403,17 @@ function renderBouquets() {
   }
 }
 
-const prevPageBtn = document.getElementById("prevPageBtn");
-if (prevPageBtn) {
-  prevPageBtn.addEventListener("click", () => {
-    const totalPages = Math.max(1, Math.ceil(BLOOMCO_BOUQUETS.filter((item) => item.bestSeller).length / perPage));
-    pageIndex = (pageIndex - 1 + totalPages) % totalPages;
-    renderBouquets();
-  });
-}
-
-const nextPageBtn = document.getElementById("nextPageBtn");
-if (nextPageBtn) {
-  nextPageBtn.addEventListener("click", () => {
-    const totalPages = Math.max(1, Math.ceil(BLOOMCO_BOUQUETS.filter((item) => item.bestSeller).length / perPage));
-    pageIndex = (pageIndex + 1) % totalPages;
+if (onHome) {
+  for (const [id, direction] of [["prevPageBtn", -1], ["nextPageBtn", 1]]) {
+    document.getElementById(id).addEventListener("click", () => {
+      const perPage = compactCatalog.matches ? 2 : 4;
+      const totalPages = Math.max(1, Math.ceil(BLOOMCO_BOUQUETS.filter((item) => item.bestSeller).length / perPage));
+      pageIndex = (pageIndex + direction + totalPages) % totalPages;
+      renderBouquets();
+    });
+  }
+  compactCatalog.addEventListener("change", () => {
+    pageIndex = 0;
     renderBouquets();
   });
 }
@@ -434,10 +452,15 @@ if (searchBtn && searchDialog && searchInput && searchResults && typeof searchDi
 if (catalogFilters) {
   const field = (name) => catalogFilters.elements.namedItem(name);
   const filterNames = ["q", "occasion", "flower", "product", "special", "availability", "sort"];
-  const filterDisclosure = document.getElementById("shopFilterDisclosure");
-  const compact = matchMedia("(max-width: 760px)");
-  const updateDisclosure = () => { filterDisclosure.open = !compact.matches; };
-  compact.addEventListener("change", updateDisclosure);
+  const setDisclosure = (open) => {
+    if (!open && filterDisclosure.contains(document.activeElement)) filterToggle.focus();
+    filterDisclosure.hidden = !open;
+    filterToggle.setAttribute("aria-expanded", String(open));
+  };
+  filterToggle.hidden = false;
+  filterToggle.addEventListener("click", () => setDisclosure(filterDisclosure.hidden));
+  const updateDisclosure = () => setDisclosure(!compactCatalog.matches);
+  compactCatalog.addEventListener("change", updateDisclosure);
   updateDisclosure();
   field("q").value = searchTerm;
   field("occasion").value = selectedOccasion ?? "";
@@ -489,7 +512,7 @@ if (catalogFilters) {
   });
 }
 
-function addBagItem(id, quantity = 1, announce = true) {
+function addBagItem(id, quantity = 1, announce = true, position = bag.length) {
   const item = bouquetById.get(id);
   if (!item || !Number.isSafeInteger(quantity) || quantity < 1 || quantity > remainingBagStock(item)) {
     if (announce) notifyStore("You’ve reached the available quantity.", "error");
@@ -497,7 +520,7 @@ function addBagItem(id, quantity = 1, announce = true) {
   }
   const found = bag.find((x) => x.id === id);
   if (found) found.qty += quantity;
-  else bag.push({ ...item, qty: quantity });
+  else bag.splice(position, 0, { ...item, qty: quantity });
   saveBag(bag);
   syncBag();
   if (announce) notifyStore(`${item.name} added to your bag.`, "success");
@@ -506,14 +529,45 @@ function addBagItem(id, quantity = 1, announce = true) {
 
 function stepQty(id, delta) {
   const target = bag.find((x) => x.id === id);
-  if (!target || (delta > 0 && target.qty >= Math.min(target.stock ?? 999, 999))) return;
-  target.qty += delta;
-  if (target.qty <= 0) bag = bag.filter((x) => x.id !== id);
+  if (!target) return;
+  const next = target.qty + delta;
+  if (next < 1 || next > Math.min(target.stock ?? 999, 999)) return;
+  target.qty = next;
   saveBag(bag);
   syncBag();
 }
 
+function removeBagItem(id) {
+  const position = bag.findIndex((item) => item.id === id);
+  if (position < 0) return;
+  const [item] = bag.splice(position, 1);
+  lastRemoved = { item, position };
+  saveBag(bag);
+  syncBag();
+  bagUndo.hidden = false;
+  bagUndoMessage.textContent = `${item.name} removed.`;
+  bagUndoButton.focus();
+}
+
+bagUndoButton?.addEventListener("click", () => {
+  if (!lastRemoved) return;
+  const { item, position } = lastRemoved;
+  if (!addBagItem(item.id, item.qty, false, position)) {
+    bagUndoMessage.textContent = `${item.name} could not be restored. Check the available quantity.`;
+    return;
+  }
+  lastRemoved = null;
+  bagUndo.hidden = true;
+  drawerList.querySelector(`[data-bag-remove="${item.id}"]`)?.focus();
+});
+
 function syncBag() {
+  const quantities = new Map(bag.map(({ id, qty }) => [id, qty]));
+  document.querySelectorAll("[data-bag-state]").forEach((state) => {
+    const quantity = quantities.get(Number(state.dataset.bagState)) ?? 0;
+    state.hidden = quantity === 0;
+    state.querySelector("span").textContent = `${quantity} in bag`;
+  });
   if (cartCount) {
     const count = bag.reduce((sum, x) => sum + x.qty, 0);
     cartCount.textContent = count;
@@ -532,9 +586,10 @@ function syncBag() {
             <div>
               <div class="bag-line-name">${escapeHtml(x.name)}</div>
               <div class="bag-line-price">${formatPeso(x.price * x.qty)}</div>
+              <button type="button" class="view-all-link bag-remove" data-bag-remove="${x.id}" aria-label="Remove ${escapeHtml(x.name)}">Remove</button>
             </div>
             <div class="qty-step">
-              <button type="button" data-bag-id="${x.id}" data-bag-step="-1" aria-label="Decrease quantity of ${escapeHtml(x.name)}">−</button>
+              <button type="button" data-bag-id="${x.id}" data-bag-step="-1" aria-label="Decrease quantity of ${escapeHtml(x.name)}" ${x.qty === 1 ? "disabled" : ""}>−</button>
               <span>${x.qty}</span>
               <button type="button" data-bag-id="${x.id}" data-bag-step="1" aria-label="Increase quantity of ${escapeHtml(x.name)}" ${x.qty >= Math.min(x.stock ?? 999, 999) ? "disabled" : ""}>+</button>
             </div>
@@ -545,14 +600,19 @@ function syncBag() {
   document.dispatchEvent(new Event("bloomco:bagchange"));
 }
 
-function openStoreBag() {
+let bagTrigger;
+
+function openStoreBag(trigger = cartBtn) {
   if (!cartDrawer || cartDrawer.open) return;
-  cartBtn?.focus({ preventScroll: true });
+  bagTrigger = trigger;
   cartDrawer.showModal();
 }
 
-cartBtn?.addEventListener("click", openStoreBag);
-cartDrawer?.addEventListener("close", () => cartBtn?.focus({ preventScroll: true }));
+cartBtn?.addEventListener("click", () => openStoreBag());
+cartDrawer?.addEventListener("close", () => {
+  const returnTarget = bagTrigger?.isConnected && !bagTrigger.closest("[hidden]") ? bagTrigger : cartBtn;
+  returnTarget?.focus({ preventScroll: true });
+});
 document.addEventListener("click", (event) => {
   const preview = event.target.closest("[data-bouquet]");
   if (preview) {
@@ -562,6 +622,10 @@ document.addEventListener("click", (event) => {
   }
   const add = event.target.closest("[data-add-bouquet]");
   if (add) addBagItem(Number(add.dataset.addBouquet));
+  const viewBag = event.target.closest("[data-view-bag]");
+  if (viewBag) openStoreBag(viewBag);
+  const remove = event.target.closest("[data-bag-remove]");
+  if (remove) removeBagItem(Number(remove.dataset.bagRemove));
   const step = event.target.closest("[data-bag-step]");
   if (step) {
     const id = Number(step.dataset.bagId);

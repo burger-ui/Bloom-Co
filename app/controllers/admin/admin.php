@@ -14,6 +14,11 @@ $csrf = $_SESSION['bloomco_admin_csrf'];
 $notice = $_SESSION['bloomco_admin_notice'] ?? '';
 unset($_SESSION['bloomco_admin_notice']);
 $error = '';
+$orderNumber = is_string($_GET['order'] ?? null) ? strtoupper(trim($_GET['order'])) : '';
+if (strlen($orderNumber) > 32) {
+    $orderNumber = '';
+}
+$ordersUrl = $orderNumber === '' ? 'admin.php#orders' : 'admin.php?order=' . rawurlencode($orderNumber) . '#orders';
 $productFields = [
     'name' => ['Bouquet name', 120],
     'occasion' => ['Occasion', 50],
@@ -70,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             throw new InvalidArgumentException('Unknown dashboard action.');
         }
-        header('Location: admin.php#' . $section, true, 303);
+        header('Location: ' . ($section === 'orders' ? $ordersUrl : 'admin.php#' . $section), true, 303);
         exit;
     } catch (InvalidArgumentException $exception) {
         http_response_code(422);
@@ -108,11 +113,18 @@ if ($error !== '' && is_array($_POST['settings'] ?? null)) {
 }
 
 $products = $pdo->query('SELECT * FROM products ORDER BY is_active DESC, name')->fetchAll(PDO::FETCH_ASSOC);
-$orders = $pdo->query("SELECT o.id, o.order_number, o.customer_name, o.payment_method, o.payment_status, o.total_php, o.status, o.created_at,
+$orderSelect = "SELECT o.id, o.order_number, o.customer_name, o.payment_method, o.payment_status, o.total_php, o.status, o.created_at,
     o.fulfillment, o.fulfillment_date, o.fulfillment_slot,
     (SELECT GROUP_CONCAT(CONCAT(i.quantity, ' × ', i.product_name) ORDER BY i.product_name SEPARATOR ', ')
      FROM order_items i WHERE i.order_id = o.id) AS items
-    FROM orders o ORDER BY o.created_at DESC, o.id DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC);
+    FROM orders o";
+if ($orderNumber === '') {
+    $orderQuery = $pdo->query($orderSelect . ' ORDER BY o.created_at DESC, o.id DESC LIMIT 50');
+} else {
+    $orderQuery = $pdo->prepare($orderSelect . ' WHERE o.order_number = ?');
+    $orderQuery->execute([$orderNumber]);
+}
+$orders = $orderQuery->fetchAll(PDO::FETCH_ASSOC);
 $totals = $pdo->query("SELECT COUNT(*) AS orders, SUM(CASE WHEN payment_status = 'Paid' THEN total_php ELSE 0 END) AS paid FROM orders")->fetch(PDO::FETCH_ASSOC);
 $messages = $pdo->query('SELECT name, email, inquiry_type, message, created_at FROM contact_messages
     ORDER BY created_at DESC, id DESC LIMIT 50')->fetchAll(PDO::FETCH_ASSOC);

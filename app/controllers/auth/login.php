@@ -7,6 +7,7 @@ $statusMsg = $_SESSION['bloomco_auth_notice'] ?? '';
 unset($_SESSION['bloomco_auth_notice']);
 $statusType = 'success';
 $needsAdmin = ($_GET['admin'] ?? '') === '1';
+$needsOrders = ($_GET['orders'] ?? '') === '1';
 $_SESSION['bloomco_auth_token'] ??= bin2hex(random_bytes(32));
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -65,7 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'role' => $account['role'],
         ];
         $_SESSION['bloomco_auth_notice'] = $mode === 'signup' ? 'Your account has been created.' : 'You are signed in.';
-        header('Location: ' . ($account['role'] === 'admin' ? 'admin.php' : 'account.php'), true, 303);
+        $destination = $account['role'] === 'admin' ? 'admin.php' : 'account.php';
+        header('Location: ' . $destination . ($needsOrders ? '#orders' : ''), true, 303);
         exit;
     }
 }

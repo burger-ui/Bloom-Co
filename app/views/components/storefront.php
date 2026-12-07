@@ -31,6 +31,10 @@ function renderAccountMenu(?array $user): void
 
 function renderCustomerHeader(string $active = '', bool $shopping = false): void
 {
+    $links = ['index.php' => 'Home', 'products.php' => 'Shop', 'products.php#occasions' => 'Occasions', 'about.php' => 'About', 'contact.php' => 'Contact'];
+    if (isset($_SESSION['bloomco_user']['id'])) {
+        $links['track.php'] = 'Track Orders';
+    }
     ?>
     <a href="#main" class="store-skip-link">Skip to content</a>
     <header class="store-header">
@@ -38,7 +42,7 @@ function renderCustomerHeader(string $active = '', bool $shopping = false): void
         <a href="index.php" class="brand-logo"><img src="<?= siteText('logo_image') ?>" alt="<?= siteText('site_name') ?>" width="56" height="56" /></a>
         <nav class="store-nav" id="storeNav" aria-label="Store navigation">
           <ul class="nav-links">
-          <?php foreach (['index.php' => 'Home', 'products.php' => 'Shop', 'products.php#occasions' => 'Occasions', 'about.php' => 'About', 'contact.php' => 'Contact', 'track.php' => 'Track Order'] as $href => $label): ?>
+          <?php foreach ($links as $href => $label): ?>
             <li><a href="<?= $href ?>" <?= $active === $href ? 'class="active" aria-current="page"' : '' ?>><?= $label ?></a></li>
           <?php endforeach; ?>
           </ul>
@@ -80,6 +84,10 @@ function renderShoppingTools(): void
         <h2 id="bagTitle">Your bag</h2>
         <button type="button" class="store-close" data-close-dialog aria-label="Close bag" autofocus>&times;</button>
       </div>
+      <div class="bag-undo" id="bagUndo" hidden>
+        <p id="bagUndoMessage" role="status"></p>
+        <button type="button" class="view-all-link" id="bagUndoButton" aria-describedby="bagUndoMessage">Undo</button>
+      </div>
       <div class="drawer-list" id="drawerList"></div>
       <div class="bag-footer">
         <div class="bag-subtotal"><strong>Subtotal</strong><strong id="drawerTotal">&#8369;0.00</strong></div>
@@ -104,7 +112,7 @@ function renderStorefrontFooter(): void
             <h2 class="footer-heading">Explore</h2>
             <div class="footer-links">
               <a href="products.php">Shop bouquets</a>
-              <a href="track.php">Track an order</a>
+              <?php if (isset($_SESSION['bloomco_user']['id'])): ?><a href="track.php">Track orders</a><?php endif; ?>
               <a href="contact.php">Contact the studio</a>
               <?php renderSiteLinks(['contact_facebook' => 'Facebook', 'contact_instagram' => 'Instagram', 'contact_tiktok' => 'TikTok']); ?>
             </div>

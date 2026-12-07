@@ -26,8 +26,12 @@
   <p><?= siteText('site_name') ?></p>
   <h1><?= $justOrdered ? 'Order placed' : ($isPaid ? 'Payment receipt' : 'Order summary') ?></h1>
   <p>Order <strong><?= siteEscape($number) ?></strong></p>
-  <p><?= siteEscape(checkoutStatusLabel($order['status'], $order['fulfillment'])) ?> · Payment <?= siteEscape(strtolower($order['payment_status'])) ?> by <?= siteEscape($order['payment_method']) ?></p>
-  <?php if (!$isPaid): ?><p>This summary records your order. Payment has <?php if ($order['payment_status'] === 'Pending'): ?>yet to be confirmed<?php else: ?>a status of <?= siteEscape(strtolower($order['payment_status'])) ?><?php endif; ?>.</p><?php endif; ?>
+  <?php if ($guestConfirmation): ?>
+    <p>Payment method <?= siteEscape($order['payment_method']) ?>. Keep your order number if you need to contact the studio.</p>
+  <?php else: ?>
+    <p><?= siteEscape(checkoutStatusLabel($order['status'], $order['fulfillment'])) ?> · Payment <?= siteEscape(strtolower($order['payment_status'])) ?> by <?= siteEscape($order['payment_method']) ?></p>
+    <?php if (!$isPaid): ?><p>This summary records your order. Payment has <?php if ($order['payment_status'] === 'Pending'): ?>yet to be confirmed<?php else: ?>a status of <?= siteEscape(strtolower($order['payment_status'])) ?><?php endif; ?>.</p><?php endif; ?>
+  <?php endif; ?>
   <h2><?= siteEscape($order['fulfillment']) ?></h2>
   <?php if ($schedule !== ''): ?><p><?= siteEscape($schedule) ?></p><?php endif; ?>
   <p><?= siteEscape($order['customer_name']) ?></p>
@@ -50,8 +54,12 @@
   </dl>
   <?php if (!$download): ?>
     <nav>
-      <a href="?order=<?= rawurlencode($number) ?>&amp;download=1">Download <?= $isPaid ? 'receipt' : 'order summary' ?></a>
-      <a href="track.php">Track an order</a>
+      <?php if ($guestConfirmation): ?>
+        <a href="contact.php">Contact the studio</a>
+      <?php else: ?>
+        <a href="?order=<?= rawurlencode($number) ?>&amp;download=1">Download <?= $isPaid ? 'receipt' : 'order summary' ?></a>
+        <a href="account.php#orders">Go to my orders</a>
+      <?php endif; ?>
       <a href="products.php">Continue shopping</a>
     </nav>
   <?php endif; ?>

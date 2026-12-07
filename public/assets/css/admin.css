@@ -203,6 +203,8 @@ details.admin-panel > :not(summary) { margin: 0; padding: 0 clamp(1rem, 3vw, 1.5
 .admin-fields, .admin-tools { display: grid; gap: 1rem; align-items: start; }
 .admin-fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .admin-tools { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); padding: 1rem; }
+.admin-order-lookup { align-items: end; }
+.admin-order-lookup-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 [data-page="admin"] label { display: grid; gap: .375rem; font-weight: 650; font-size: .875rem; min-width: 0; }
 [data-page="admin"] label.admin-check { display: flex; min-height: 2.75rem; align-items: center; gap: .5rem; }
 [data-page="admin"] input[type="checkbox"] { width: 1.125rem; height: 1.125rem; accent-color: var(--admin-accent); }

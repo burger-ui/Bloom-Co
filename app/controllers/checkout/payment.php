@@ -118,13 +118,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $pdo->commit();
         unset($_SESSION['bloomco_checkout_token']);
-        $_SESSION['bloomco_receipt_orders'][$orderNumber] = true;
         $_SESSION['bloomco_just_ordered'] = $orderNumber;
         $storeUrl = bloomcoBaseUrl();
+        $trackingInstructions = $loggedInUser === null
+            ? 'Keep this order number and contact the studio at ' . $storeUrl . '/contact.php if you need help with your guest order.'
+            : 'Sign in to view your order at ' . $storeUrl . '/account.php#orders.';
         $emailText = 'BloomCo received order ' . $orderNumber . ".\n\n"
             . 'Total: PHP ' . checkoutDecimal($totals['total']) . "\n"
             . $fulfillment . ': ' . $fulfillmentDate . ', ' . CHECKOUT_SLOTS[$fulfillmentSlot] . " (Philippine time)\n\n"
-            . 'Track your order at ' . $storeUrl . '/track.php with your order number and the checkout email.';
+            . $trackingInstructions;
         bloomcoSendMail($contactEmail, 'BloomCo order ' . $orderNumber, $emailText);
         header('Location: receipt.php?order=' . rawurlencode($orderNumber), true, 303);
         exit;

@@ -174,11 +174,18 @@ $statusTone = static fn (string $status): string => match ($status) {
         </div>
       </section>
 
-      <section id="orders" class="admin-section" aria-labelledby="orders-title" data-admin-index="orders">
-        <h2 id="orders-title">Recent orders</h2>
-        <p class="admin-help">Review and update the latest 50 orders.</p>
+      <section id="orders" class="admin-section" aria-labelledby="orders-title"<?= $orderNumber === '' ? ' data-admin-index="orders"' : '' ?>>
+        <h2 id="orders-title">Orders</h2>
+        <p class="admin-help">Look up any order by its full order number or browse the latest 50.</p>
+        <form class="admin-tools admin-order-lookup" action="admin.php#orders" method="get">
+          <label>Order number <input type="search" name="order" value="<?= adminEscape($orderNumber) ?>" maxlength="32" placeholder="BLM-…" autocapitalize="characters" spellcheck="false" required></label>
+          <div class="admin-order-lookup-actions">
+            <button class="admin-button" type="submit">Find order</button>
+            <?php if ($orderNumber !== ''): ?><a class="admin-button" href="admin.php#orders">Recent orders</a><?php endif; ?>
+          </div>
+        </form>
         <div class="admin-tools" data-admin-controls hidden>
-          <label>Find an order <input type="search" data-admin-search placeholder="Order number, customer, or bouquet"></label>
+          <label>Filter recent orders <input type="search" data-admin-search placeholder="Order number, customer, or bouquet"></label>
           <label>Order status <select data-admin-filter><option value="">All statuses</option></select></label>
           <label class="admin-mobile-sort">Sort by <select data-admin-sort-select></select></label>
         </div>
@@ -187,11 +194,13 @@ $statusTone = static fn (string $status): string => match ($status) {
           <strong>No orders match your search.</strong>
           <button class="admin-button" type="button" data-admin-reset>Clear filters</button>
         </div>
-        <?php if (!$orders): ?>
+        <?php if (!$orders && $orderNumber !== ''): ?>
+          <div class="admin-empty" role="status">No order matched that number.</div>
+        <?php elseif (!$orders): ?>
           <div class="admin-empty"><strong>No orders yet.</strong><p>Orders will appear here once a customer checks out.</p></div>
         <?php else: ?>
         <div class="admin-table-wrap" data-admin-table>
-          <table class="admin-table" role="table" aria-label="Recent orders">
+          <table class="admin-table" role="table" aria-label="<?= $orderNumber === '' ? 'Recent orders' : 'Order lookup result' ?>">
             <thead role="rowgroup"><tr role="row">
               <th scope="col" role="columnheader" data-admin-sort="date" data-sort-label="Order date" aria-sort="descending">Order</th>
               <th scope="col" role="columnheader" data-admin-sort>Customer</th>
@@ -228,7 +237,7 @@ $statusTone = static fn (string $status): string => match ($status) {
                         </dl>
                         <?php $paymentOptions = ['Pending' => ['Paid', 'Failed'], 'Failed' => ['Pending'], 'Paid' => ['Refunded']][$order['payment_status']] ?? []; ?>
                         <?php if ($paymentOptions): ?>
-                          <form class="admin-record-form" method="post" action="admin.php#orders" aria-label="Record verified payment status">
+                          <form class="admin-record-form" method="post" action="<?= adminEscape($ordersUrl) ?>" aria-label="Record verified payment status">
                             <input type="hidden" name="csrf" value="<?= adminEscape($csrf) ?>" />
                             <input type="hidden" name="action" value="update_payment" />
                             <input type="hidden" name="id" value="<?= (int)$order['id'] ?>" />
@@ -243,7 +252,7 @@ $statusTone = static fn (string $status): string => match ($status) {
                           </form>
                         <?php endif; ?>
                         <?php if ($nextStatus = adminNextOrderStatus($order['status'])): ?>
-                          <form class="admin-record-form" method="post" action="admin.php#orders">
+                          <form class="admin-record-form" method="post" action="<?= adminEscape($ordersUrl) ?>">
                             <input type="hidden" name="csrf" value="<?= adminEscape($csrf) ?>" />
                             <input type="hidden" name="action" value="advance_order" />
                             <input type="hidden" name="id" value="<?= (int)$order['id'] ?>" />

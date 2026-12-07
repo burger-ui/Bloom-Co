@@ -38,14 +38,17 @@ function adminAdvanceOrder(PDO $pdo, array $input): string
     if ($advance->rowCount() !== 1) {
         throw new InvalidArgumentException('The order changed. Review its latest status and try again.');
     }
-    $lookup = $pdo->prepare('SELECT o.order_number, o.fulfillment, COALESCE(o.contact_email, u.email) AS email
+    $lookup = $pdo->prepare('SELECT o.order_number, o.fulfillment, o.user_id, COALESCE(o.contact_email, u.email) AS email
                              FROM orders o LEFT JOIN users u ON u.id = o.user_id WHERE o.id = ?');
     $lookup->execute([$id]);
     $order = $lookup->fetch(PDO::FETCH_ASSOC);
     $label = checkoutStatusLabel($next, $order['fulfillment'] ?? 'Delivery');
     if ($order && $order['email']) {
+        $orderHelp = $order['user_id'] === null
+            ? 'Contact the studio if you have questions about this order.'
+            : 'Sign in to view your order in My Orders.';
         bloomcoSendMail($order['email'], 'BloomCo order update',
-            "Order {$order['order_number']} is now {$label}. Use your order number and email on the Track Order page.");
+            "Order {$order['order_number']} is now {$label}.\n\n$orderHelp");
     }
     return $label;
 }

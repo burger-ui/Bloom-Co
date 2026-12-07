@@ -26,7 +26,7 @@
     <input type="text" id="customerName" name="customer_name" required maxlength="150" value="<?= siteEscape($customerName) ?>" autocomplete="shipping name" />
   </div>
   <div class="input-group">
-    <label for="contactEmail">Your email for confirmation and tracking</label>
+    <label for="contactEmail">Your email for confirmation and order updates</label>
     <input type="email" id="contactEmail" name="contact_email" required maxlength="254" value="<?= siteEscape($contactEmail) ?>" autocomplete="email" />
   </div>
   <div class="input-group">
@@ -91,5 +91,8 @@
   </fieldset>
   <input type="hidden" name="checkout_token" value="<?= $checkoutToken ?>" />
   <input type="hidden" name="cart" id="checkoutCart" />
+  <?php if ($loggedInUser === null): ?>
+    <p><a href="login.php">Sign in before checkout</a> to track this order in My Orders.</p>
+  <?php endif; ?>
   <button type="submit" class="btn-rose checkout-action">Place order</button>
 </form>

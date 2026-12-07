@@ -31,9 +31,6 @@
   box-shadow: 0 8px 22px rgba(35, 31, 32, .04);
 }
 .customer-panel h2 { font: 500 1.55rem/1.25 var(--font-serif); margin-bottom: .45rem; }
-.tracking-page { max-width: 780px; }
-.tracking-page .customer-form { max-width: none; }
-.tracking-page form.customer-panel { margin-top: 1.2rem; }
 .customer-panel summary { cursor: pointer; font-weight: 650; }
 .customer-panel summary + * { margin-top: .85rem; }
 .customer-form {

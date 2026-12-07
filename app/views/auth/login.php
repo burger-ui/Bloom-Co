@@ -21,14 +21,16 @@
         <p class="status-banner" data-flash data-notice="<?= $statusType ?>" role="<?= $statusType === 'error' ? 'alert' : 'status' ?>"><?= siteEscape($statusMsg) ?></p>
       <?php elseif ($needsAdmin): ?>
         <p class="status-banner" data-notice="info">Sign in with an administrator account to open the dashboard.</p>
+      <?php elseif ($needsOrders): ?>
+        <p class="status-banner" data-notice="info">Sign in to view your orders.</p>
       <?php endif; ?>
 
       <nav class="auth-tabs" aria-label="Account access">
-        <a href="login.php<?= $needsAdmin ? '?admin=1' : '' ?>" class="auth-tab-btn" data-auth-mode="signin" <?= $mode === 'signin' ? 'aria-current="page"' : '' ?>>Sign in</a>
-        <a href="login.php?mode=signup<?= $needsAdmin ? '&amp;admin=1' : '' ?>" class="auth-tab-btn" data-auth-mode="signup" <?= $mode === 'signup' ? 'aria-current="page"' : '' ?>>Create account</a>
+        <a href="login.php<?= $needsAdmin ? '?admin=1' : ($needsOrders ? '?orders=1' : '') ?>" class="auth-tab-btn" data-auth-mode="signin" <?= $mode === 'signin' ? 'aria-current="page"' : '' ?>>Sign in</a>
+        <a href="login.php?mode=signup<?= $needsAdmin ? '&amp;admin=1' : ($needsOrders ? '&amp;orders=1' : '') ?>" class="auth-tab-btn" data-auth-mode="signup" <?= $mode === 'signup' ? 'aria-current="page"' : '' ?>>Create account</a>
       </nav>
 
-      <form method="POST" action="login.php" id="authForm">
+      <form method="POST" action="login.php<?= $needsOrders ? '?orders=1' : '' ?>" id="authForm">
         <input type="hidden" name="auth_token" value="<?php echo $_SESSION['bloomco_auth_token']; ?>" />
         <input type="hidden" name="auth_mode" id="authModeInput" value="<?php echo $mode; ?>" />
 

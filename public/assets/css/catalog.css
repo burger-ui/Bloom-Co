@@ -140,7 +140,6 @@
 }
 
 .bestseller-card .catalog-badges [data-badge="Sale"] { background: var(--blob-blush); }
-.bestseller-card .catalog-badges [data-badge="Sold Out"] { background: var(--bg-paper); }
 .catalog-regular-price { color: var(--ink-muted); font-size: .8em; font-weight: 500; }
 .catalog-wishlist { margin-top: .15rem; }
 .catalog-wishlist .view-all-link { display: inline-flex; align-items: center; min-height: 2.75rem; }

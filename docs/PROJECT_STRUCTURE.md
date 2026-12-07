@@ -128,8 +128,7 @@ BloomCo/
 │   │   │   └── storefront.php
 │   │   ├── customer/
 │   │   │   ├── account.php
-│   │   │   ├── receipt.php
-│   │   │   └── track.php
+│   │   │   └── receipt.php
 │   │   └── storefront/
 │   │       ├── about.php
 │   │       ├── contact.php
@@ -272,4 +271,4 @@ The table covers all 56 original files. A row with multiple destinations identif
 | `store-ui.js` | `public/assets/js/store-ui.js` |
 | `storefront.css` | `public/assets/css/storefront.css` |
 | `style.css` | `public/assets/css/style.css` |
-| `track.php` | `public/track.php`, `app/controllers/customer/track.php`, `app/views/customer/track.php` |
+| `track.php` | `public/track.php`, `app/controllers/customer/track.php` |
