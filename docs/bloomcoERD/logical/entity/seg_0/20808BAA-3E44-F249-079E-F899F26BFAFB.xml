@@ -1,0 +1,89 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="20808BAA-3E44-F249-079E-F899F26BFAFB" name="password reset tokens">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>6EFB1160-65E3-7BBC-70FE-B4483FA988E5</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="user id" id="3BDD7990-2B00-CDD8-3B9A-F5BCD94F573F">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>97A2CB3F-56A3-68F7-EA16-E4FCFB34C6D4</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<referedAttribute>4EB5BC78-9A29-10A5-DE13-EA03C73B0AE9</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="token hash" id="FFC83FE8-B9BA-21AF-3BFC-BCE2D09D06D1">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>3616AE62-5384-30E7-94F0-C2E814D56C6B</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>64</dataTypeSize>
+<ownDataTypeParameters>64,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="expires at" id="791676C9-0AA9-107C-2113-967278A05E03">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>F302CD66-9948-0EC3-7A32-66A99E47BD5D</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="C49D8842-564D-A522-26F4-0F415889B3DE" name="PRIMARY">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>8BA19275-F867-0A1B-3FB6-FEBEF25AEEA0</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>3BDD7990-2B00-CDD8-3B9A-F5BCD94F573F</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="39F14B84-660C-1B63-A188-6537FA0A6283" name="token hash">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>5A5E63E5-237F-A37A-E0D7-6505CF32F36B</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>FFC83FE8-B9BA-21AF-3BFC-BCE2D09D06D1</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

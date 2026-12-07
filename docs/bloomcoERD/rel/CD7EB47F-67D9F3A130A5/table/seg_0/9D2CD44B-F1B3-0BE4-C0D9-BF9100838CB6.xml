@@ -1,0 +1,73 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="9D2CD44B-F1B3-0BE4-C0D9-BF9100838CB6" schemaObject="F1D50C7C-229E-EC48-9559-07DB19BAC5A4" name="promo_codes">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>promo_codes</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="code" id="C7E538F0-1B85-3329-321F-098B4F72098C">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>promo_codes</sourceObjSchema>
+<sourceObjName>code</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>32</dataTypeSize>
+<ownDataTypeParameters>32,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="percent_off" id="CEDC3FC3-B7FC-6146-8EEF-03ECEEE990CA">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>promo_codes</sourceObjSchema>
+<sourceObjName>percent_off</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT018</logicalDatatype>
+<dataTypeSize>3</dataTypeSize>
+<ownDataTypeParameters>3,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="is_active" id="A7C76673-6517-ADEA-D05A-BDF93FE83ABB">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>promo_codes</sourceObjSchema>
+<sourceObjName>is_active</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>1</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2C7CC385-0329-676C-D246-2F87DA2D6ACF" name="PRIMARY">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>PRIMARY</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C7E538F0-1B85-3329-321F-098B4F72098C"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

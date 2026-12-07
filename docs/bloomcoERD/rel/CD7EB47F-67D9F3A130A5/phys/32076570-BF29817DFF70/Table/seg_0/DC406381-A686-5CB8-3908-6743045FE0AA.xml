@@ -1,0 +1,54 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev11g class="oracle.dbtools.crest.model.design.storage.oracle.v11g.TableProxyOraclev11g" name="contact_messages" directorySegmentName="seg_0" id="DC406381-A686-5CB8-3908-6743045FE0AA">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<schemaObject>F1D50C7C-229E-EC48-9559-07DB19BAC5A4</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="name" id="0AE0C80B-54FC-3502-784C-6F7F5F7CBE0D">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="email" id="0F6AA4DD-598D-C7D0-4CAA-381C704C963B">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="created_at" id="67CD8FC2-0082-3912-C803-AEA49652609C">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="id" id="968DC7DC-8E08-7C8C-B841-8CEA968A93A5">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="message" id="ACAB51AD-AADE-D4C9-37A5-74D26404520A">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="inquiry_type" id="BE30B81E-1584-384E-3CAB-4DE6619CAA8B">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>General inquiry</defaultValue>
+</ColumnProxy>
+</columnProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PRIMARY" id="C125546E-26F9-39DB-8DD5-0369BE7FBCF1">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev11g>

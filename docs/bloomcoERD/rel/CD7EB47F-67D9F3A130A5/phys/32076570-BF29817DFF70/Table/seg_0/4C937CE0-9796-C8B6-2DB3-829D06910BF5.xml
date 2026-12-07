@@ -1,0 +1,39 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev11g class="oracle.dbtools.crest.model.design.storage.oracle.v11g.TableProxyOraclev11g" name="account_profiles" directorySegmentName="seg_0" id="4C937CE0-9796-C8B6-2DB3-829D06910BF5">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<schemaObject>F1D50C7C-229E-EC48-9559-07DB19BAC5A4</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="phone" id="6139DB11-B96E-E4CA-DBD5-5EB2F1C7963C">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="user_id" id="8FA8F4F8-D73C-FC7E-41F8-AFF2AC4C6011">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_profile_user" id="A1A2B554-D38F-CD5E-1EDB-4D3E31FD6436">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PRIMARY" id="7C7CE5D5-4038-78DB-EE82-476C1EC3BFE4">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev11g>

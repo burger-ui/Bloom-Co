@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<ProcessModel class="oracle.dbtools.crest.model.design.process.ProcessModel" name="Process Model" id="A2A6CE71-ACF8-9B2C-B359-C394DAD9F14B">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:28:30 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</ProcessModel>

@@ -1,0 +1,90 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="9738990B-365C-8E7E-D7B1-0AEE650ABEFA" name="newsletter subscribers">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>0F36DE8A-1A7D-94C2-259C-AF95647AB98A</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="51F4C575-1E87-7EDC-19F4-2E99CAD6C2A4">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>D74445AA-7A35-BDA5-9F4C-DD5FF28E3F3B</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="email" id="3E5E8BC9-B9B2-7EB5-4AF9-989809DA19BE">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>DE9C0974-061B-578E-CADB-0C1547978443</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>254</dataTypeSize>
+<ownDataTypeParameters>254,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="subscribed at" id="8C07E63C-3C51-1640-585A-6AD5297814F1">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>C24398CA-7867-9BAA-2B39-C2B9B5CA19F7</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>19</dataTypePrecision>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,19,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="101E3DCD-A176-D900-797B-823C18268612" name="PRIMARY">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>B3400BF3-CDCD-869F-C74D-E48B211084DF</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>51F4C575-1E87-7EDC-19F4-2E99CAD6C2A4</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="119E9C43-C93B-A25A-D652-0B0DF559A95E" name="email">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>DA971412-C57D-2EBE-7A31-25D06B3762C3</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>3E5E8BC9-B9B2-7EB5-4AF9-989809DA19BE</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

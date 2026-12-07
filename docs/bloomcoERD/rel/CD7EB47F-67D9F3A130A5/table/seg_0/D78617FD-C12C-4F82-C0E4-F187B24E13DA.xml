@@ -1,0 +1,43 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D78617FD-C12C-4F82-C0E4-F187B24E13DA" schemaObject="F1D50C7C-229E-EC48-9559-07DB19BAC5A4" name="fulfillment_blackouts">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>fulfillment_blackouts</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="blackout_date" id="C3B399DF-61FE-64FC-CDE8-B47E014CE080">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>fulfillment_blackouts</sourceObjSchema>
+<sourceObjName>blackout_date</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="B40E89A8-32A7-5B4F-0B46-145396C8CC48" name="PRIMARY">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>PRIMARY</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C3B399DF-61FE-64FC-CDE8-B47E014CE080"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

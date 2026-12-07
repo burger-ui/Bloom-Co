@@ -1,0 +1,118 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="DC406381-A686-5CB8-3908-6743045FE0AA" schemaObject="F1D50C7C-229E-EC48-9559-07DB19BAC5A4" name="contact_messages">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>contact_messages</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="968DC7DC-8E08-7C8C-B841-8CEA968A93A5">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>contact_messages</sourceObjSchema>
+<sourceObjName>id</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="name" id="0AE0C80B-54FC-3502-784C-6F7F5F7CBE0D">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>contact_messages</sourceObjSchema>
+<sourceObjName>name</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="email" id="0F6AA4DD-598D-C7D0-4CAA-381C704C963B">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>contact_messages</sourceObjSchema>
+<sourceObjName>email</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>254</dataTypeSize>
+<ownDataTypeParameters>254,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="message" id="ACAB51AD-AADE-D4C9-37A5-74D26404520A">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>contact_messages</sourceObjSchema>
+<sourceObjName>message</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT028</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="created_at" id="67CD8FC2-0082-3912-C803-AEA49652609C">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>contact_messages</sourceObjSchema>
+<sourceObjName>created_at</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>19</dataTypePrecision>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,19,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="inquiry_type" id="BE30B81E-1584-384E-3CAB-4DE6619CAA8B">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>contact_messages</sourceObjSchema>
+<sourceObjName>inquiry_type</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>30</dataTypeSize>
+<defaultValue>General inquiry</defaultValue>
+<ownDataTypeParameters>30,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C125546E-26F9-39DB-8DD5-0369BE7FBCF1" name="PRIMARY">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>PRIMARY</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="968DC7DC-8E08-7C8C-B841-8CEA968A93A5"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

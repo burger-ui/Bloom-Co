@@ -1,0 +1,299 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="A64ECF43-DCC1-B486-7DD0-6C5C5FC348BC" name="products">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>5056272D-9E9D-4770-2B6E-8B4B669D7B2B</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="C1305241-3AFC-D898-9509-EB6386CFACA2">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>A1B7C554-4047-B59E-2616-6A32DF89D637</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="name" id="CE4E8D65-0C04-1972-5B8F-328A266B5931">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>FD79735F-F3A6-AC68-2386-B80A7ECDE5EE</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>120</dataTypeSize>
+<ownDataTypeParameters>120,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="occasion" id="CFE8B398-48A0-277B-BB4D-CF9FB0F60B52">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>9506075C-EBC9-A44E-DDDE-EB09982BE220</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tag" id="348EE34B-5B00-B710-C059-60DA108E8F58">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>5EB1885C-6DC8-2AD4-0573-B919768DD6E8</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>60</dataTypeSize>
+<ownDataTypeParameters>60,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="subtitle" id="CFF8E6C5-4BBD-704F-7718-2A7A2F35CBC9">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>4A5FC0E7-B154-B8A1-5F30-ECCFB65DA55C</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255</dataTypeSize>
+<ownDataTypeParameters>255,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="care instructions" id="1B1C0457-291D-E7AA-02FF-C3FD06CCA9E8">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>856BEE3D-E24A-CF47-441D-35A6731B8645</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255</dataTypeSize>
+<ownDataTypeParameters>255,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="price php" id="A3EC657A-9796-F27E-A659-BCB2FBF5EC27">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>1D4E92A7-2823-B8CE-02BC-F88578A4B314</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+</Attribute>
+<Attribute name="image path" id="3E8AF4BA-95B0-C12E-D9AD-E96D4477BB4C">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>AC4BA211-4090-BE0A-25B1-BB2D94024A28</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>255</dataTypeSize>
+<ownDataTypeParameters>255,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="is active" id="DA25397F-8323-74B5-D06B-FAB65D609BE0">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>3DBF250C-BD90-EECB-9E7D-E24796100B35</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>1</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="stock quantity" id="2E68BD3D-F3BF-B01F-6D65-5AA4D8E51AB4">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>702C00BE-42D8-73DA-726D-5BC603A6702B</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="flower type" id="93D56084-60D2-3400-0D2D-D01F8621CFF8">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>B979AC99-187E-B683-FB71-B40591347824</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<defaultValue>Mixed Bouquets</defaultValue>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="product type" id="B474F7CA-4B90-9D4B-EBE1-962CDA35D2DD">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>CAD319E0-66CD-E028-A664-2B2306C639E4</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>50</dataTypeSize>
+<defaultValue>Bouquets</defaultValue>
+<ownDataTypeParameters>50,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="sale price php" id="6FACB043-EFB6-FB39-4941-C349D127B25E">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>78180824-B80B-E38E-2C9A-F70FF18310B6</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,10,2</ownDataTypeParameters>
+</Attribute>
+<Attribute name="is featured" id="10ADB1C8-CD86-21CC-7F38-709C636589BF">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>9F7756CC-0CA5-8140-840C-CA82FEC789CA</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="is best seller" id="1CFAC561-6598-8A11-DD00-9448CE34ED93">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>DEEE9826-4C02-8C07-95E7-791059489AD4</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="is florist pick" id="BCE9FCD9-6C18-2B4C-1EF4-60D169F103AF">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>8AA2508D-46E9-20D4-9AD7-2690BB136DBC</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="available tomorrow" id="C66E348B-E4E2-A482-75AE-6C6C0803A9F5">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>5F39F3EF-F6D6-E5B0-307E-3BAD42438F15</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="created at" id="1827684F-F264-11EF-3095-692A93761C0A">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>3AC7825C-0C28-DD86-3D59-D926079EB933</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>19</dataTypePrecision>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,19,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="68205FD8-42F3-43CB-D97F-DD3DFD1BF854" name="PRIMARY">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>28CCE6D1-A6F6-D20F-0419-12CF11EAA351</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>C1305241-3AFC-D898-9509-EB6386CFACA2</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

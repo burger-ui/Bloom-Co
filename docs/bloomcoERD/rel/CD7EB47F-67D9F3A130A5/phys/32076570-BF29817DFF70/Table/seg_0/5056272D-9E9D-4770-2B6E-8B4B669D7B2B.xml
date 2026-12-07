@@ -1,0 +1,127 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev11g class="oracle.dbtools.crest.model.design.storage.oracle.v11g.TableProxyOraclev11g" name="products" directorySegmentName="seg_0" id="5056272D-9E9D-4770-2B6E-8B4B669D7B2B">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<schemaObject>F1D50C7C-229E-EC48-9559-07DB19BAC5A4</schemaObject>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="price_php" id="1D4E92A7-2823-B8CE-02BC-F88578A4B314">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="created_at" id="3AC7825C-0C28-DD86-3D59-D926079EB933">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="is_active" id="3DBF250C-BD90-EECB-9E7D-E24796100B35">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>1</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="subtitle" id="4A5FC0E7-B154-B8A1-5F30-ECCFB65DA55C">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tag" id="5EB1885C-6DC8-2AD4-0573-B919768DD6E8">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="available_tomorrow" id="5F39F3EF-F6D6-E5B0-307E-3BAD42438F15">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="stock_quantity" id="702C00BE-42D8-73DA-726D-5BC603A6702B">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="sale_price_php" id="78180824-B80B-E38E-2C9A-F70FF18310B6">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="care_instructions" id="856BEE3D-E24A-CF47-441D-35A6731B8645">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="is_florist_pick" id="8AA2508D-46E9-20D4-9AD7-2690BB136DBC">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="occasion" id="9506075C-EBC9-A44E-DDDE-EB09982BE220">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="is_featured" id="9F7756CC-0CA5-8140-840C-CA82FEC789CA">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="id" id="A1B7C554-4047-B59E-2616-6A32DF89D637">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="image_path" id="AC4BA211-4090-BE0A-25B1-BB2D94024A28">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="flower_type" id="B979AC99-187E-B683-FB71-B40591347824">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>Mixed Bouquets</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="product_type" id="CAD319E0-66CD-E028-A664-2B2306C639E4">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>Bouquets</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="is_best_seller" id="DEEE9826-4C02-8C07-95E7-791059489AD4">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<defaultValue>0</defaultValue>
+</ColumnProxy>
+<ColumnProxy name="name" id="FD79735F-F3A6-AC68-2386-B80A7ECDE5EE">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<indexProxies>
+<IndexProxy class="oracle.dbtools.crest.model.design.storage.oracle.v10g.IndexProxyOraclev10g" name="idx_products_occasion" id="87A9F1BA-5F54-B8B8-7AB7-0E95EA60210E">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+</IndexProxy>
+</indexProxies>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PRIMARY" id="28CCE6D1-A6F6-D20F-0419-12CF11EAA351">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev11g>

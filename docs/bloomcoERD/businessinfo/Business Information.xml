@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<BusinessInfoDesign class="oracle.dbtools.crest.model.businessinfo.BusinessInfoDesign" name="Business Information" id="500A28A5-1DF3-F346-923B-CFC98933429D">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:28:31 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</BusinessInfoDesign>

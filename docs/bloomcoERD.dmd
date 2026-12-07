@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="bloomcoERD" id="85A1092A-A3A1-2B92-9BD1-414E5CACB902" version="3.5">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:28:30 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>85A1092A-A3A1-2B92-9BD1-414E5CACB902</designId>
+</OSDM_Design>

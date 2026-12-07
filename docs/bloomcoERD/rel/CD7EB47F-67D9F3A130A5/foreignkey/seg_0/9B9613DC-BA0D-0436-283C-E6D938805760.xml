@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="9B9613DC-BA0D-0436-283C-E6D938805760" containerWithKeyObject="9595677C-D9E7-4D54-3E51-637B0CFA2ECB" localFKIndex="EF0F138F-6EF6-2163-4D1D-097D2A08931F" name="fk_items_order">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>fk_items_order</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<referredTableLongName>bloomco_store.orders</referredTableLongName>
+<deleteRule>CASCADE</deleteRule>
+<referredTableID>85D5E43C-DA33-969D-FF6A-FB1B587C5D43</referredTableID>
+<keyObject>986D702F-28A0-D01E-24DC-68B306F1EE8C</keyObject>
+<referredKeyID>986D702F-28A0-D01E-24DC-68B306F1EE8C</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>id</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

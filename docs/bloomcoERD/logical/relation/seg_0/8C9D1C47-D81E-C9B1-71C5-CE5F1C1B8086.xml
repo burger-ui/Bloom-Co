@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_profile_user" directorySegmentName="seg_0" id="8C9D1C47-D81E-C9B1-71C5-CE5F1C1B8086">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>961FA131-E914-F7E0-F951-588F8945E854</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<sourcePk>0897F795-9F19-C460-0F80-7EDC2C70E33D</sourcePk>
+<dominantRole>694E5DEC-AC6D-20EE-F94A-9EA390F89397</dominantRole>
+<identifying>true</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>694E5DEC-AC6D-20EE-F94A-9EA390F89397</sourceEntity>
+<targetCardinalityString>1</targetCardinalityString>
+<targetEntity>6945FCC6-191F-CDA1-6AEB-1DC0DD2BCBEE</targetEntity>
+<transferable>true</transferable>
+<deleteRule>CASCADE</deleteRule>
+</Relation>

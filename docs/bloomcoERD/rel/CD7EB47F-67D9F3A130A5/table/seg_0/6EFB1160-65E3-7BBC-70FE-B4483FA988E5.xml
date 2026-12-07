@@ -1,0 +1,97 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="6EFB1160-65E3-7BBC-70FE-B4483FA988E5" schemaObject="F1D50C7C-229E-EC48-9559-07DB19BAC5A4" name="password_reset_tokens">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>password_reset_tokens</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="user_id" id="A8CBDD8F-AE10-8922-3073-750DD608BCCD">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>password_reset_tokens</sourceObjSchema>
+<sourceObjName>user_id</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C6411FEF-C004-FF4C-6DF6-1AFA6B4554BF" referredColumn="77C1A06E-4F8E-A8E3-3A29-90B2DFEECC28"/>
+</associations>
+</Column>
+<Column name="token_hash" id="3616AE62-5384-30E7-94F0-C2E814D56C6B">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>password_reset_tokens</sourceObjSchema>
+<sourceObjName>token_hash</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>64</dataTypeSize>
+<ownDataTypeParameters>64,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="expires_at" id="F302CD66-9948-0EC3-7A32-66A99E47BD5D">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>password_reset_tokens</sourceObjSchema>
+<sourceObjName>expires_at</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="8BA19275-F867-0A1B-3FB6-FEBEF25AEEA0" name="PRIMARY">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>PRIMARY</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A8CBDD8F-AE10-8922-3073-750DD608BCCD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5A5E63E5-237F-A37A-E0D7-6505CF32F36B" name="token_hash">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>token_hash</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="3616AE62-5384-30E7-94F0-C2E814D56C6B"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="7C601943-0ABB-D7E2-BC50-7703493D2874" name="fk_reset_user">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A8CBDD8F-AE10-8922-3073-750DD608BCCD"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

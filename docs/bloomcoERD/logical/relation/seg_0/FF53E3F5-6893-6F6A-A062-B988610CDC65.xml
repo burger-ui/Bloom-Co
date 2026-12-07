@@ -1,0 +1,20 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_wishlist_product" directorySegmentName="seg_0" id="FF53E3F5-6893-6F6A-A062-B988610CDC65">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:35:13 UTC</createdTime>
+<generatorID>F117A9EB-A9AF-E42E-BF2E-F4720544F4CC</generatorID>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<engineerTo>
+<item key="CD7EB47F-F373-C831-72C6-67D9F3A130A5" value="true"/>
+</engineerTo>
+<sourcePk>68205FD8-42F3-43CB-D97F-DD3DFD1BF854</sourcePk>
+<identifying>true</identifying>
+<optionalSource>false</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>A64ECF43-DCC1-B486-7DD0-6C5C5FC348BC</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>8383C87D-F461-8D7D-06EA-7ED9BAE4C097</targetEntity>
+<transferable>true</transferable>
+<deleteRule>CASCADE</deleteRule>
+</Relation>

@@ -1,0 +1,407 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="85D5E43C-DA33-969D-FF6A-FB1B587C5D43" schemaObject="F1D50C7C-229E-EC48-9559-07DB19BAC5A4" name="orders">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>orders</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="4F9176ED-FA37-BC9B-2BCF-61A31B2B5F3D">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>id</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<identityColumn>true</identityColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="order_number" id="1B1CB3C4-4BB4-DF8A-EE1C-9842EA1AE7D1">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>order_number</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>32</dataTypeSize>
+<ownDataTypeParameters>32,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="user_id" id="71F57004-A759-B48E-6461-E4E6AFC254C0">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>user_id</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT011</logicalDatatype>
+<dataTypeSize>10</dataTypeSize>
+<ownDataTypeParameters>10,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="FED42A9F-864A-2799-DF9F-CCBC97801578" referredColumn="77C1A06E-4F8E-A8E3-3A29-90B2DFEECC28"/>
+</associations>
+</Column>
+<Column name="customer_name" id="A0D7E976-8DF3-9E78-87D5-36A6BF9BFCA3">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>customer_name</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>150</dataTypeSize>
+<ownDataTypeParameters>150,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="delivery_address" id="485D1DD1-F99D-FBF0-2831-76625CF39D96">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>delivery_address</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT028</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="card_note" id="66FCA2A1-B11E-4611-00E3-F3AD57DDEFCB">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>card_note</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT028</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="payment_method" id="CBCD86E6-94FC-4037-671F-BCD68CFE52D9">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>payment_method</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>16</dataTypeSize>
+<ownDataTypeParameters>16,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="payment_status" id="5B54F677-3E70-EF3E-556D-6A46C647A513">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>payment_status</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<defaultValue>Pending</defaultValue>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="status" id="41229B1E-7700-7C15-E8B7-27C1D0130A74">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>status</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>16</dataTypeSize>
+<defaultValue>Pending</defaultValue>
+<ownDataTypeParameters>16,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="total_php" id="FA147E54-FD05-A943-4E57-1C896F378F5B">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>total_php</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="created_at" id="AD659047-6035-D7F6-3FAF-9405253F8E11">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>created_at</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT015</logicalDatatype>
+<dataTypePrecision>19</dataTypePrecision>
+<defaultValue>CURRENT_TIMESTAMP</defaultValue>
+<ownDataTypeParameters>,19,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="contact_email" id="FA85BB6A-AA19-EA72-782F-A492BE5BDB30">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>contact_email</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>254</dataTypeSize>
+<ownDataTypeParameters>254,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="recipient_phone" id="58B91D9C-9DFC-404E-B7BC-1E7AA74EA044">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>recipient_phone</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>24</dataTypeSize>
+<ownDataTypeParameters>24,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fulfillment" id="8F7243E7-3A72-FF1C-C8C4-E80C69F6BCA2">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>fulfillment</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>8</dataTypeSize>
+<defaultValue>Delivery</defaultValue>
+<ownDataTypeParameters>8,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fulfillment_date" id="6F01E444-0725-0F8B-1758-CAA1EF69E516">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>fulfillment_date</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT007</logicalDatatype>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="fulfillment_slot" id="ABF0E1D6-F0FA-ECE0-05FF-7899800A5828">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>fulfillment_slot</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>40</dataTypeSize>
+<ownDataTypeParameters>40,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="anonymous_sender" id="18E1CA2D-9008-CF30-1B63-8675D5C439F0">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>anonymous_sender</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT034</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<defaultValue>0</defaultValue>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="subtotal_php" id="DDE3F363-898A-CE93-A655-7F5F8D49A226">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>subtotal_php</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="discount_php" id="A77654E8-A66D-0FF7-985C-1134B0B3A5A1">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>discount_php</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<defaultValue>0.00</defaultValue>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="delivery_fee_php" id="3D5F184D-9E5C-E867-DD7F-7C93AD55E9D5">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>delivery_fee_php</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT026</logicalDatatype>
+<dataTypePrecision>12</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<defaultValue>0.00</defaultValue>
+<ownDataTypeParameters>,12,2</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="promo_code" id="8DB116E2-5C25-AA3A-A402-28B485F49924">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>orders</sourceObjSchema>
+<sourceObjName>promo_code</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>32</dataTypeSize>
+<ownDataTypeParameters>32,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="986D702F-28A0-D01E-24DC-68B306F1EE8C" name="PRIMARY">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>PRIMARY</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="4F9176ED-FA37-BC9B-2BCF-61A31B2B5F3D"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="024F3766-4E8A-F3B6-5A8B-8145CFC830A4" name="order_number">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>order_number</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="1B1CB3C4-4BB4-DF8A-EE1C-9842EA1AE7D1"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="FCC83E5F-D52B-64A3-ADC6-B88A5350B69D" name="fk_orders_user">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>fk_orders_user</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="71F57004-A759-B48E-6461-E4E6AFC254C0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="8C24CD84-661E-2804-6419-A56DBF8F165A" name="idx_orders_fulfillment">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>idx_orders_fulfillment</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="6F01E444-0725-0F8B-1758-CAA1EF69E516"/>
+<colUsage columnID="ABF0E1D6-F0FA-ECE0-05FF-7899800A5828"/>
+<colUsage columnID="41229B1E-7700-7C15-E8B7-27C1D0130A74"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="B2F1D74A-00AD-ED90-83F6-29BF8A4B0311" name="idx_orders_status_created">
+<sourceConnName>bloomco</sourceConnName>
+<sourceObjSchema>bloomco_store</sourceObjSchema>
+<sourceObjName>idx_orders_status_created</sourceObjName>
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:36 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="41229B1E-7700-7C15-E8B7-27C1D0130A74"/>
+<colUsage columnID="AD659047-6035-D7F6-3FAF-9405253F8E11"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="058E07BA-319E-73A3-C530-5670AC4B48E7" name="fk_orders_user">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:31:37 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="71F57004-A759-B48E-6461-E4E6AFC254C0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

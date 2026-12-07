@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="A41D5896-1123-9DF2-FD16-C6356FDBEB83" mainViewID="3FA70403-13B4-70AC-605D-6CCD1485B94B">
+<createdBy>victus</createdBy>
+<createdTime>2026-12-07 04:28:30 UTC</createdTime>
+<ownerDesignName>bloomcoERD</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>
