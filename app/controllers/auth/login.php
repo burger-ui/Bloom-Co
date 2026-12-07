@@ -66,12 +66,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'role' => $account['role'],
         ];
         $_SESSION['bloomco_auth_notice'] = $mode === 'signup' ? 'Your account has been created.' : 'You are signed in.';
-        $destination = $account['role'] === 'admin' ? 'admin.php' : 'account.php';
+        $destination = match (true) {
+            $account['role'] === 'admin' => 'admin.php',
+            $needsOrders, $mode === 'signup' => 'account.php',
+            default => 'index.php',
+        };
         header('Location: ' . $destination . ($needsOrders ? '#orders' : ''), true, 303);
         exit;
     }
 }
 
-$loggedInUser = $_SESSION['bloomco_user'] ?? null;
+$guestToken = isset($_SESSION['bloomco_user'])
+    ? ($_SESSION['bloomco_logout_token'] ??= bin2hex(random_bytes(32)))
+    : null;
 
 require BLOOMCO_APP . '/views/auth/login.php';

@@ -213,6 +213,15 @@ function bouquetStockLabel(item) {
   return item.stock == null ? "In stock" : `${item.stock.toLocaleString("en-PH")} in stock`;
 }
 
+const bouquetReferencePhotos = {
+  "images/birthday.jpg": "Red and cream roses in ivory paper with a plum ribbon",
+  "images/pink_flowers.jpg": "Pink meadow flowers and greenery in ivory paper with a plum ribbon",
+};
+
+function bouquetPhotoNote(item) {
+  return bouquetReferencePhotos[item.img] ? '<p class="bouquet-reference-note">Reference photo</p>' : "";
+}
+
 function wishlistForm(item) {
   return accountToken ? `<form method="post" action="account.php" class="catalog-wishlist">
     <input type="hidden" name="csrf" value="${escapeHtml(accountToken)}">
@@ -241,6 +250,7 @@ function catalogCard(item) {
             </h3>
             <div class="bestseller-price">${bouquetPrice(item)}</div>
             <p class="catalog-stock" ${item.stock === 0 ? "data-sold-out" : ""}>${bouquetStockLabel(item)}</p>
+            ${bouquetPhotoNote(item)}
             ${badge ? `<div class="catalog-badges"><span class="stem-tag" data-badge="${badge}">${badge}</span></div>` : ""}
           </div>
           <div class="catalog-card-actions">
@@ -274,10 +284,11 @@ function openBouquet(item, trigger) {
       <button type="button" class="store-close" data-close-dialog aria-label="Close bouquet details" autofocus>&times;</button>
     </div>
     <div class="bouquet-preview">
-      <img class="bouquet-preview-photo" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}">
+      <img class="bouquet-preview-photo" src="${escapeHtml(item.img)}" alt="${escapeHtml(bouquetReferencePhotos[item.img] ?? item.name)}">
       <div>
         <p class="bestseller-price">${bouquetPrice(item)}</p>
         <p class="catalog-stock" ${item.stock === 0 ? "data-sold-out" : ""}>${bouquetStockLabel(item)}</p>
+        ${bouquetPhotoNote(item)}
         <p>${escapeHtml(item.subtitle)}</p>
         <p class="care-tip"><strong>Care instructions</strong><br>${escapeHtml(item.care)}</p>
         ${item.availableTomorrow && item.stock !== 0 ? "<p>Available from tomorrow</p>" : ""}
@@ -639,7 +650,7 @@ document.addEventListener("click", (event) => {
 if (placeOrderBtn) {
   const drawerFields = document.getElementById("bloomcoDrawerFields");
   if (drawerFields) {
-    placeOrderBtn.parentElement.prepend(drawerFields.content.cloneNode(true));
+    document.getElementById("bagExtras").append(drawerFields.content.cloneNode(true));
     [
       ["drawerPromo", "bloomco_promo"],
       ["drawerGreeting", "bloomco_greeting"],

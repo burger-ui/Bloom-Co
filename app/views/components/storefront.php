@@ -31,6 +31,7 @@ function renderAccountMenu(?array $user): void
 
 function renderCustomerHeader(string $active = '', bool $shopping = false): void
 {
+    $logo = siteSettings()['logo_image'];
     $links = ['index.php' => 'Home', 'products.php' => 'Shop', 'products.php#occasions' => 'Occasions', 'about.php' => 'About', 'contact.php' => 'Contact'];
     if (isset($_SESSION['bloomco_user']['id'])) {
         $links['track.php'] = 'Track Orders';
@@ -39,7 +40,12 @@ function renderCustomerHeader(string $active = '', bool $shopping = false): void
     <a href="#main" class="store-skip-link">Skip to content</a>
     <header class="store-header">
       <div class="nav-container">
-        <a href="index.php" class="brand-logo"><img src="<?= siteText('logo_image') ?>" alt="<?= siteText('site_name') ?>" width="56" height="56" /></a>
+        <a href="index.php" class="store-brand">
+          <span class="store-brand-mark<?= $logo === 'images/bloomco-logo.jpg' ? ' store-brand-mark-cropped' : '' ?>">
+            <img src="<?= siteEscape($logo) ?>" alt="" width="38" height="30" />
+          </span>
+          <span class="store-brand-name"><?= siteText('site_name') ?></span>
+        </a>
         <nav class="store-nav" id="storeNav" aria-label="Store navigation">
           <ul class="nav-links">
           <?php foreach ($links as $href => $label): ?>
@@ -84,11 +90,14 @@ function renderShoppingTools(): void
         <h2 id="bagTitle">Your bag</h2>
         <button type="button" class="store-close" data-close-dialog aria-label="Close bag" autofocus>&times;</button>
       </div>
-      <div class="bag-undo" id="bagUndo" hidden>
-        <p id="bagUndoMessage" role="status"></p>
-        <button type="button" class="view-all-link" id="bagUndoButton" aria-describedby="bagUndoMessage">Undo</button>
+      <div class="bag-content">
+        <div class="bag-undo" id="bagUndo" hidden>
+          <p id="bagUndoMessage" role="status"></p>
+          <button type="button" class="view-all-link" id="bagUndoButton" aria-describedby="bagUndoMessage">Undo</button>
+        </div>
+        <div class="drawer-list" id="drawerList"></div>
+        <div id="bagExtras"></div>
       </div>
-      <div class="drawer-list" id="drawerList"></div>
       <div class="bag-footer">
         <div class="bag-subtotal"><strong>Subtotal</strong><strong id="drawerTotal">&#8369;0.00</strong></div>
         <button type="button" class="btn-rose" id="placeOrderBtn">Go to checkout</button>

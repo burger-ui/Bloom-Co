@@ -55,8 +55,15 @@
         <a href="reset_password.php" class="forgot-link">Forgot Password?</a>
 
         <button type="submit" class="btn-rose" id="authSubmit"><?= $mode === 'signup' ? 'Create account' : 'Sign in' ?></button>
-        <a href="index.php" class="back-link">Continue as Guest</a>
       </form>
+      <?php if ($guestToken === null): ?>
+        <a href="index.php" class="back-link">Continue as Guest</a>
+      <?php else: ?>
+        <form method="POST" action="logout.php">
+          <input type="hidden" name="logout_token" value="<?= siteEscape($guestToken) ?>" />
+          <button type="submit" class="back-link">Continue as Guest</button>
+        </form>
+      <?php endif; ?>
     </div>
   </main>
 

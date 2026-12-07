@@ -996,6 +996,16 @@ header {
   text-decoration: underline;
 }
 
+button.back-link {
+  min-height: 2.75rem;
+  margin-inline: auto;
+  padding: 0 .5rem;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .status-banner {
   padding: 0.7rem 0.9rem;
   border-radius: 8px;

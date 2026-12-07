@@ -14,10 +14,12 @@
 
   <section class="section-wrap page-section shop-page" id="shop">
     <div class="shop-intro">
-      <h1 class="section-heading"><?= siteText('shop_title') ?></h1>
-      <div class="shop-search-control" role="search" aria-label="Bouquets">
-        <label for="catalogSearch">Search bouquets</label>
-        <input type="search" id="catalogSearch" name="q" form="catalogFilters" placeholder="Try roses or birthday" />
+      <div class="shop-intro-heading">
+        <h1 class="section-heading"><?= siteText('shop_title') ?></h1>
+        <div class="shop-search-control" role="search" aria-label="Bouquets">
+          <label for="catalogSearch">Search bouquets</label>
+          <input type="search" id="catalogSearch" name="q" form="catalogFilters" placeholder="Try roses or birthday" />
+        </div>
       </div>
       <div class="shop-occasions" id="occasions">
         <h2><?= siteText('occasion_title') ?></h2>
@@ -29,6 +31,7 @@
         <button type="button" class="catalog-filter-toggle" id="shopFilterToggle" aria-controls="shopFilterDisclosure" aria-expanded="true" hidden>
           Filters <span id="catalogFilterCount"></span>
         </button>
+        <p class="catalog-result-count" id="catalogResultCount" role="status"></p>
         <label class="catalog-sort" for="catalogSort">
           <span>Sort</span>
           <select id="catalogSort" name="sort" form="catalogFilters">
@@ -77,7 +80,6 @@
       </div>
       <section class="shop-results" aria-labelledby="shopResultsTitle">
         <h2 class="store-sr-only" id="shopResultsTitle">Bouquet results</h2>
-        <p class="catalog-result-count" id="catalogResultCount" role="status"></p>
         <div class="catalog-active-filters" id="catalogActiveFilters" role="group" aria-label="Active filters"></div>
         <div class="bestseller-grid" id="bestsellerGrid"></div>
         <noscript><p class="store-empty">Enable JavaScript to browse and filter bouquets.</p></noscript>
