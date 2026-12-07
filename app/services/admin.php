@@ -238,3 +238,71 @@ function adminSaveSettings(PDO $pdo, array $settings, array $definitions): void
         throw $exception;
     }
 }
+
+function adminCategory(PDO $pdo, array $input): string
+{
+    $do = adminInput($input, 'do');
+    $name = adminInput($input, 'name');
+    if (in_array($do, ['add', 'rename'], true)) {
+        if ($name === '' || mb_strlen($name, 'UTF-8') > 50 || in_array($name, ['Romance', 'Sympathy'], true)) {
+            throw new InvalidArgumentException('Enter a category name of up to 50 characters. "Romance" and "Sympathy" are reserved.');
+        }
+        $taken = $pdo->prepare('SELECT id FROM categories WHERE name = ?');
+        $taken->execute([$name]);
+        $other = $taken->fetchColumn();
+        if ($other !== false && ($do === 'add' || (int)$other !== (int)adminInput($input, 'id'))) {
+            throw new InvalidArgumentException('That category already exists.');
+        }
+    }
+    if ($do === 'add') {
+        $pdo->prepare('INSERT INTO categories (name, position) SELECT ?, COALESCE(MAX(position), 0) + 1 FROM categories')->execute([$name]);
+        return 'Category added.';
+    }
+
+    $find = $pdo->prepare('SELECT id, name FROM categories WHERE id = ?');
+    $find->execute([(int)adminInput($input, 'id')]);
+    $category = $find->fetch(PDO::FETCH_ASSOC);
+    if (!$category) {
+        throw new InvalidArgumentException('Choose a category.');
+    }
+    $id = $category['id'];
+    $old = $category['name'];
+
+    if ($do === 'rename') {
+        $pdo->beginTransaction();
+        try {
+            $pdo->prepare('UPDATE categories SET name = ? WHERE id = ?')->execute([$name, $id]);
+            $pdo->prepare('UPDATE products SET occasion = ? WHERE occasion = ?')->execute([$name, $old]);
+            $pdo->commit();
+        } catch (Throwable $exception) {
+            $pdo->rollBack();
+            throw $exception;
+        }
+        return 'Category renamed.';
+    }
+    if ($do === 'toggle') {
+        $pdo->prepare('UPDATE categories SET is_visible = 1 - is_visible WHERE id = ?')->execute([$id]);
+        return 'Category visibility changed.';
+    }
+    if ($do === 'delete') {
+        $count = $pdo->prepare('SELECT COUNT(*) FROM products WHERE occasion = ?');
+        $count->execute([$old]);
+        if ((int)$count->fetchColumn() > 0) {
+            throw new InvalidArgumentException('Cannot delete categories with assigned products.');
+        }
+        $pdo->prepare('DELETE FROM categories WHERE id = ?')->execute([$id]);
+        return 'Category deleted.';
+    }
+    if ($do === 'assign') {
+        $products = $input['products'] ?? [];
+        if (!is_array($products) || !$products) {
+            throw new InvalidArgumentException('Select at least one product.');
+        }
+        $update = $pdo->prepare('UPDATE products SET occasion = ? WHERE id = ?');
+        foreach ($products as $product) {
+            $update->execute([$old, (int)$product]);
+        }
+        return 'Products assigned.';
+    }
+    throw new InvalidArgumentException('Unknown category action.');
+}

@@ -9,9 +9,13 @@
     if (returnFocus) menu.focus();
   }
 
+  const views = [...document.querySelectorAll('[data-view]')];
   function markSection() {
+    const current = views.find((view) => `#${view.id}` === location.hash)
+      ?? views.find((view) => !view.hidden && views.some((other) => other.hidden)) ?? views[0];
+    for (const view of views) view.hidden = view !== current;
     for (const link of nav.querySelectorAll('a[href^="#"]')) {
-      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
   }
@@ -67,11 +71,19 @@
       for (const option of [...options].sort(collator.compare)) filter.add(new Option(option));
     }
 
+    const extras = [...controls.querySelectorAll('[data-admin-extra]')];
+    for (const select of extras) {
+      const values = new Set(items.map((item) => item.dataset[select.dataset.adminExtra]).filter(Boolean));
+      for (const value of [...values].sort(collator.compare)) select.add(new Option(value));
+      select.addEventListener('change', () => updateResults());
+    }
+
     function updateResults() {
       const tokens = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
       let visible = 0;
       items.forEach((item, index) => {
-        const matchingStatus = !filter.value || item.dataset.adminStatus === filter.value;
+        const matchingStatus = (!filter.value || item.dataset.adminStatus === filter.value)
+          && extras.every((select) => !select.value || item.dataset[select.dataset.adminExtra] === select.value);
         item.hidden = !(matchingStatus && tokens.every((token) => searchText[index].includes(token)));
         if (!item.hidden) visible += 1;
       });
@@ -88,6 +100,7 @@
     empty.querySelector('[data-admin-reset]').addEventListener('click', () => {
       search.value = '';
       filter.value = '';
+      for (const select of extras) select.value = '';
       updateResults();
       search.focus();
     });
@@ -172,6 +185,7 @@
       drawer.showModal();
       drawer.scrollTop = 0;
     });
+    if (details.open) button.click();
   }
 
   drawer.querySelector('[data-admin-close]').addEventListener('click', () => drawer.close());

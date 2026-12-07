@@ -1,13 +1,18 @@
 <?php
 declare(strict_types=1);
 
-function catalogOccasions(): array
+function catalogOccasions(bool $visibleOnly = true): array
 {
-    return [
+    try {
+        return db()->query('SELECT name FROM categories' . ($visibleOnly ? ' WHERE is_visible = 1' : '')
+            . ' ORDER BY position, name')->fetchAll(PDO::FETCH_COLUMN);
+    } catch (PDOException $exception) {
+        return [
         'Romantic', 'Birthday', 'Anniversary', 'Congratulations', 'Graduation', 'Get Well Soon',
         'Sympathy / Funeral', 'Wedding', 'Thank You', "Mother's Day", "Valentine's Day",
         'Apology / Just Because',
-    ];
+    ]; // used until categories.sql is imported
+    }
 }
 
 function catalogOccasionLabel(string $occasion): string

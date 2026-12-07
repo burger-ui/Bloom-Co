@@ -30,7 +30,7 @@ $productFields = [
     'price_php' => ['Price in pesos', 11],
     'image_path' => ['Image', 255],
 ];
-$productChoices = ['occasion' => catalogOccasions(), 'flower_type' => catalogFlowerTypes(), 'product_type' => catalogProductTypes()];
+$productChoices = ['occasion' => catalogOccasions(false), 'flower_type' => catalogFlowerTypes(), 'product_type' => catalogProductTypes()];
 $productFlags = [
     'is_featured' => 'Featured on homepage', 'is_best_seller' => 'Best Seller',
     'is_florist_pick' => 'Florist Pick', 'available_tomorrow' => 'Available Tomorrow',
@@ -48,6 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             adminSaveProduct($pdo, $_POST, $productFields);
             $_SESSION['bloomco_admin_notice'] = 'Bouquet saved.';
             $section = 'inventory';
+        } elseif ($action === 'category') {
+            $_SESSION['bloomco_admin_notice'] = adminCategory($pdo, $_POST);
+            $section = 'categories';
         } elseif ($action === 'settings' && is_array($_POST['settings'] ?? null)) {
             adminSaveSettings($pdo, $_POST['settings'], $definitions);
             $_SESSION['bloomco_admin_notice'] = 'Website settings saved.';
@@ -133,6 +136,9 @@ $promoCodes = $pdo->query('SELECT code, percent_off, is_active FROM promo_codes 
 $upcomingBlackouts = $pdo->query('SELECT blackout_date FROM fulfillment_blackouts WHERE blackout_date >= CURDATE() ORDER BY blackout_date')->fetchAll(PDO::FETCH_COLUMN);
 $customSlots = $pdo->query('SELECT fulfillment_date, slot_code, capacity FROM fulfillment_slots
     WHERE fulfillment_date >= CURDATE() AND capacity <> 10 ORDER BY fulfillment_date, slot_code')->fetchAll(PDO::FETCH_ASSOC);
+$categories = $pdo->query('SELECT c.id, c.name, c.is_visible, COUNT(p.id) AS total
+    FROM categories c LEFT JOIN products p ON p.occasion = c.name
+    GROUP BY c.id, c.name, c.is_visible, c.position ORDER BY c.position, c.name')->fetchAll(PDO::FETCH_ASSOC);
 $images = [];
 foreach (new DirectoryIterator(BLOOMCO_PUBLIC . '/images') as $image) {
     if ($image->isFile() && isSiteImagePath('images/' . $image->getFilename())) {
