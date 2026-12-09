@@ -472,28 +472,54 @@ button[data-pending]::after {
   .account-cover-photo { display: none; }
   .account-page .account-nav a { overflow-wrap: anywhere; }
 }
+.store-page-loader:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-2);
+  background: color-mix(in srgb, var(--bg-canvas, #faf4ef) 92%, transparent);
+  pointer-events: none;
+}
+
+.store-page-loader-panel {
+  display: grid;
+  gap: .875rem;
+  justify-items: center;
+  min-inline-size: min(14rem, 100%);
+  padding: 1.4rem 1.8rem;
+  border: 1px solid var(--store-line);
+  border-radius: var(--radius-card);
+  background: var(--bg-paper);
+  color: var(--ink-dark);
+  box-shadow: var(--surface-shadow);
+  font-weight: 650;
+}
+
+.store-page-loader-spinner {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 2px solid var(--surface-blush);
+  border-block-start-color: var(--rose-cta);
+  border-radius: 50%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-
-  ::view-transition-old(root), ::view-transition-new(root) {
-    animation-duration: 200ms;
-    animation-timing-function: ease-out;
-  }
-
+  .store-page-loader-spinner { animation: store-loading-turn 760ms linear infinite; }
   .store-reveal {
     animation: store-reveal-in 240ms ease-out var(--reveal-delay, 0ms) backwards;
   }
   .store-reveal:focus-within { animation: none; }
   .collection-panel:not([hidden]) .bestsellers-bar { animation: store-reveal-in 200ms ease-out; }
 
-  .store-page-arrival { animation: store-page-in 180ms ease-out; }
 }
 
+@keyframes store-loading-turn {
+  to { transform: rotate(1turn); }
+}
 @keyframes store-reveal-in {
   from { opacity: .45; translate: 0 .625rem; }
-}
-@keyframes store-page-in {
-  from { opacity: .7; }
 }
 
 @media (prefers-reduced-motion: reduce) {

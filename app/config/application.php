@@ -22,5 +22,13 @@ function bloomcoConfig(string $key): ?string
 
 function bloomcoBaseUrl(): string
 {
-    return rtrim(bloomcoConfig('BLOOMCO_BASE_URL') ?: 'http://localhost/BloomCo', '/');
+    $configured = bloomcoConfig('BLOOMCO_BASE_URL');
+    if ($configured) {
+        return rtrim($configured, '/');
+    }
+    $deployment = getenv('VERCEL_URL');
+    if ($deployment !== false && filter_var($deployment, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
+        return 'https://' . $deployment;
+    }
+    return 'http://localhost/BloomCo';
 }

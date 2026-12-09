@@ -1,0 +1,9 @@
+**
+!Dockerfile.vercel
+!deploy/
+!deploy/bloomco.apache.conf
+!deploy/supabase-ca.crt
+!app/
+!app/**
+!public/
+!public/**

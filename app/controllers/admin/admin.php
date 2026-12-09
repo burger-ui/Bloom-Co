@@ -116,9 +116,10 @@ if ($error !== '' && is_array($_POST['settings'] ?? null)) {
 }
 
 $products = $pdo->query('SELECT * FROM products ORDER BY is_active DESC, name')->fetchAll(PDO::FETCH_ASSOC);
-$orderSelect = "SELECT o.id, o.order_number, o.customer_name, o.payment_method, o.payment_status, o.total_php, o.status, o.created_at,
+$orderSelect = "SELECT o.id, o.order_number, o.customer_name, o.payment_method, o.payment_status, o.total_php, o.status,
+    o.created_at AT TIME ZONE 'Asia/Manila' AS created_at,
     o.fulfillment, o.fulfillment_date, o.fulfillment_slot,
-    (SELECT GROUP_CONCAT(CONCAT(i.quantity, ' × ', i.product_name) ORDER BY i.product_name SEPARATOR ', ')
+    (SELECT STRING_AGG(CONCAT(i.quantity, ' × ', i.product_name), ', ' ORDER BY i.product_name)
      FROM order_items i WHERE i.order_id = o.id) AS items
     FROM orders o";
 if ($orderNumber === '') {
@@ -129,13 +130,18 @@ if ($orderNumber === '') {
 }
 $orders = $orderQuery->fetchAll(PDO::FETCH_ASSOC);
 $totals = $pdo->query("SELECT COUNT(*) AS orders, SUM(CASE WHEN payment_status = 'Paid' THEN total_php ELSE 0 END) AS paid FROM orders")->fetch(PDO::FETCH_ASSOC);
-$messages = $pdo->query('SELECT name, email, inquiry_type, message, created_at FROM contact_messages
-    ORDER BY created_at DESC, id DESC LIMIT 50')->fetchAll(PDO::FETCH_ASSOC);
+$messages = $pdo->query("SELECT name, email, inquiry_type, message, m.created_at AT TIME ZONE 'Asia/Manila' AS created_at
+    FROM contact_messages m ORDER BY m.created_at DESC, m.id DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC);
 $messageCount = $pdo->query('SELECT COUNT(*) FROM contact_messages')->fetchColumn();
 $promoCodes = $pdo->query('SELECT code, percent_off, is_active FROM promo_codes ORDER BY code')->fetchAll(PDO::FETCH_ASSOC);
-$upcomingBlackouts = $pdo->query('SELECT blackout_date FROM fulfillment_blackouts WHERE blackout_date >= CURDATE() ORDER BY blackout_date')->fetchAll(PDO::FETCH_COLUMN);
-$customSlots = $pdo->query('SELECT fulfillment_date, slot_code, capacity FROM fulfillment_slots
-    WHERE fulfillment_date >= CURDATE() AND capacity <> 10 ORDER BY fulfillment_date, slot_code')->fetchAll(PDO::FETCH_ASSOC);
+$today = checkoutNow()->format('Y-m-d');
+$blackoutQuery = $pdo->prepare('SELECT blackout_date FROM fulfillment_blackouts WHERE blackout_date >= ? ORDER BY blackout_date');
+$blackoutQuery->execute([$today]);
+$upcomingBlackouts = $blackoutQuery->fetchAll(PDO::FETCH_COLUMN);
+$slotQuery = $pdo->prepare('SELECT fulfillment_date, slot_code, capacity FROM fulfillment_slots
+    WHERE fulfillment_date >= ? AND capacity <> 10 ORDER BY fulfillment_date, slot_code');
+$slotQuery->execute([$today]);
+$customSlots = $slotQuery->fetchAll(PDO::FETCH_ASSOC);
 $categories = $pdo->query('SELECT c.id, c.name, c.is_visible, COUNT(p.id) AS total
     FROM categories c LEFT JOIN products p ON p.occasion = c.name
     GROUP BY c.id, c.name, c.is_visible, c.position ORDER BY c.position, c.name')->fetchAll(PDO::FETCH_ASSOC);

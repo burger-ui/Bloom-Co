@@ -32,9 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $statusMsg = 'Enter your full name and a password of at least 8 characters.';
                 } else {
                     $pdo = db();
-                    $insert = $pdo->prepare('INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)');
+                    $insert = $pdo->prepare('INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?) RETURNING id');
                     $insert->execute([$fullName, $email, password_hash($password, PASSWORD_DEFAULT)]);
-                    $account = ['id' => (int) $pdo->lastInsertId(), 'full_name' => $fullName, 'email' => $email, 'role' => 'customer'];
+                    $account = ['id' => (int) $insert->fetchColumn(), 'full_name' => $fullName, 'email' => $email, 'role' => 'customer'];
                 }
             } else {
                 $select = db()->prepare('SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?');
@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         } catch (PDOException $exception) {
-            if ($mode === 'signup' && ($exception->errorInfo[1] ?? null) === 1062) {
+            if ($mode === 'signup' && $exception->getCode() === '23505') {
                 $statusMsg = 'An account already uses that email. Please sign in.';
             } else {
                 error_log('BloomCo authentication database error: ' . $exception->getCode());

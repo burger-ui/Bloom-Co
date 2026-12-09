@@ -32,6 +32,8 @@ function renderAccountMenu(?array $user): void
 function renderCustomerHeader(string $active = '', bool $shopping = false): void
 {
     $logo = siteSettings()['logo_image'];
+    $useDefaultLogo = $logo === 'images/bloomco-logo.jpg';
+    $logoUrl = $useDefaultLogo ? storeAsset('images/bloomco-logo-small.jpg') : siteEscape($logo);
     $links = ['index.php' => 'Home', 'products.php' => 'Shop', 'products.php#occasions' => 'Occasions', 'about.php' => 'About', 'contact.php' => 'Contact'];
     if (isset($_SESSION['bloomco_user']['id'])) {
         $links['track.php'] = 'Track Orders';
@@ -41,8 +43,8 @@ function renderCustomerHeader(string $active = '', bool $shopping = false): void
     <header class="store-header">
       <div class="nav-container">
         <a href="index.php" class="store-brand">
-          <span class="store-brand-mark<?= $logo === 'images/bloomco-logo.jpg' ? ' store-brand-mark-cropped' : '' ?>">
-            <img src="<?= siteEscape($logo) ?>" alt="" width="38" height="30" />
+          <span class="store-brand-mark<?= $useDefaultLogo ? ' store-brand-mark-cropped' : '' ?>">
+            <img src="<?= $logoUrl ?>" alt="" width="38" height="30" decoding="async" />
           </span>
           <span class="store-brand-name"><?= siteText('site_name') ?></span>
         </a>
@@ -65,6 +67,11 @@ function renderCustomerHeader(string $active = '', bool $shopping = false): void
         </div>
       </div>
     </header>
+    <?php if (bloomcoConfig('BLOOMCO_DEMO') === '1'): ?>
+      <aside class="section-wrap" aria-label="Demo notice">
+        <p>Demo storefront. Orders are for testing. Use sample contact and delivery details.</p>
+      </aside>
+    <?php endif; ?>
     <?php
 }
 

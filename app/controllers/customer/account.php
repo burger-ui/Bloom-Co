@@ -55,7 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $hash = $newPassword === '' ? $user['password_hash'] : password_hash($newPassword, PASSWORD_DEFAULT);
                 $pdo->beginTransaction();
                 $pdo->prepare('UPDATE users SET full_name = ?, email = ?, password_hash = ? WHERE id = ?')->execute([$name, $email, $hash, $userId]);
-                $pdo->prepare('INSERT INTO account_profiles (user_id, phone) VALUES (?, ?) ON DUPLICATE KEY UPDATE phone = ?')->execute([$userId, $phone, $phone]);
+                $pdo->prepare('INSERT INTO account_profiles (user_id, phone) VALUES (?, ?)
+                    ON CONFLICT (user_id) DO UPDATE SET phone = EXCLUDED.phone')->execute([$userId, $phone]);
                 if ($email !== $user['email'] || $newPassword !== '') {
                     $pdo->prepare('DELETE FROM password_reset_tokens WHERE user_id = ?')->execute([$userId]);
                 }
@@ -104,7 +105,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 break;
             case 'wishlist_add':
                 $save = $pdo->prepare('INSERT INTO customer_wishlist (user_id, product_id)
-                    SELECT ?, id FROM products WHERE id = ? AND is_active = 1 ON DUPLICATE KEY UPDATE product_id = customer_wishlist.product_id');
+                    SELECT ?, id FROM products WHERE id = ? AND is_active ON CONFLICT (user_id, product_id) DO NOTHING');
                 $save->execute([$userId, (int)$input('product_id')]);
                 $notice = 'Wishlist updated.';
                 $destination .= '#wishlist';
@@ -131,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $select = $pdo->prepare('SELECT p.id, i.quantity, LEAST(COALESCE(p.stock_quantity, 999), 999) AS max_qty
                         FROM order_items i JOIN products p ON p.id = i.product_id
-                        WHERE i.order_id = ? AND p.is_active = 1 AND (p.stock_quantity IS NULL OR p.stock_quantity > 0)');
+                        WHERE i.order_id = ? AND p.is_active AND (p.stock_quantity IS NULL OR p.stock_quantity > 0)');
                     $select->execute([(int)$id]);
                     $lines = $select->fetchAll(PDO::FETCH_ASSOC);
                     if (!$lines) {
@@ -160,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        if (($exception->errorInfo[1] ?? null) === 1062) {
+        if ($exception->getCode() === '23505') {
             $error = 'That email address is already in use.';
         } else {
             error_log('BloomCo account update failed: ' . $exception->getCode());
@@ -175,7 +176,8 @@ $addresses = $addresses->fetchAll(PDO::FETCH_ASSOC);
 $wishlist = $pdo->prepare('SELECT p.id, p.name, p.image_path, p.is_active FROM customer_wishlist w JOIN products p ON p.id = w.product_id WHERE w.user_id = ? ORDER BY p.name');
 $wishlist->execute([$userId]);
 $wishlist = $wishlist->fetchAll(PDO::FETCH_ASSOC);
-$orders = $pdo->prepare('SELECT * FROM orders WHERE user_id = ? ORDER BY created_at DESC, id DESC');
+$orders = $pdo->prepare("SELECT o.*, o.created_at AT TIME ZONE 'Asia/Manila' AS placed_at
+    FROM orders o WHERE o.user_id = ? ORDER BY o.created_at DESC, o.id DESC");
 $orders->execute([$userId]);
 $orders = $orders->fetchAll(PDO::FETCH_ASSOC);
 $orderStatuses = array_unique(array_map(

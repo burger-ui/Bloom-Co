@@ -153,15 +153,15 @@
                 default => 'info',
             };
             ?>
-            <details id="order-<?= (int)$order['id'] ?>" class="account-saved-row" name="account-orders" data-order-row data-order-date="<?= siteEscape($order['created_at']) ?>" data-order-status="<?= siteEscape($status) ?>" data-order-search="<?= siteEscape($order['order_number'] . ' ' . $status) ?>">
+            <details id="order-<?= (int)$order['id'] ?>" class="account-saved-row" name="account-orders" data-order-row data-order-date="<?= siteEscape($order['placed_at']) ?>" data-order-status="<?= siteEscape($status) ?>" data-order-search="<?= siteEscape($order['order_number'] . ' ' . $status) ?>">
               <summary><span class="account-row-title"><?= siteEscape($order['order_number']) ?></span>
-                <span class="account-row-meta"><?= siteEscape(substr($order['created_at'], 0, 10)) ?></span>
+                <span class="account-row-meta"><?= siteEscape(substr($order['placed_at'], 0, 10)) ?></span>
                 <span class="account-order-status" data-notice="<?= $tone ?>"><?= siteEscape($status) ?></span>
               </summary>
               <?php renderCustomerOrder($order, customerOrderItems($pdo, (int)$order['id'])); ?>
               <form method="post" action="account.php#orders" class="customer-actions">
                 <?= $csrf ?><input type="hidden" name="id" value="<?= (int)$order['id'] ?>">
-                <a href="receipt.php?order=<?= rawurlencode($order['order_number']) ?>&amp;download=1">Download receipt</a>
+                <a href="receipt.php?order=<?= rawurlencode($order['order_number']) ?>&amp;download=1" download>Download receipt</a>
                 <button type="button" class="account-secondary-button" data-account-copy="<?= siteEscape($order['order_number']) ?>" hidden>Copy order number</button>
                 <button type="submit" name="action" value="reorder" class="btn-rose">Reorder</button>
                 <?php if (in_array($order['status'], ['Pending', 'Confirmed'], true)): ?>

@@ -48,7 +48,7 @@ try {
     $insert->execute(['BloomCo Administrator', $email, password_hash($password, PASSWORD_DEFAULT)]);
     echo "Administrator account created. Sign in through login.php.\n";
 } catch (PDOException $exception) {
-    if (($exception->errorInfo[1] ?? null) === 1062) {
+    if ($exception->getCode() === '23505') {
         fwrite(STDERR, "That email is already registered. Use another address or sign into the existing administrator account.\n");
     } else {
         fwrite(STDERR, "Could not create an administrator. Check the database configuration.\n");

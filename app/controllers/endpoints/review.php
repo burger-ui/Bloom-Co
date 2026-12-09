@@ -26,8 +26,9 @@ if (!is_string($token) || !hash_equals($_SESSION['bloomco_review_csrf'] ?? '', $
 } elseif ($displayName !== '' && mb_strlen($displayName) <= 150 && $comment !== '' && mb_strlen($comment) <= 1200 && $rating !== false) {
     try {
         db()->prepare('INSERT INTO customer_reviews (user_id, display_name, rating, comment)
-            VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE display_name = ?, rating = ?, comment = ?, is_approved = 0, created_at = CURRENT_TIMESTAMP')
-            ->execute([$userId, $displayName, $rating, $comment, $displayName, $rating, $comment]);
+            VALUES (?, ?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET display_name = EXCLUDED.display_name,
+            rating = EXCLUDED.rating, comment = EXCLUDED.comment, is_approved = FALSE, created_at = CURRENT_TIMESTAMP')
+            ->execute([$userId, $displayName, $rating, $comment]);
         $notice = 'Thank you. Your review will appear once the shop approves it.';
     } catch (PDOException $exception) {
         error_log('BloomCo review save failed: ' . $exception->getCode());

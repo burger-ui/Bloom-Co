@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'INSERT INTO orders (order_number, user_id, customer_name, delivery_address, card_note, payment_method,
              total_php, contact_email, recipient_phone, fulfillment, fulfillment_date, fulfillment_slot,
              anonymous_sender, subtotal_php, discount_php, delivery_fee_php, promo_code)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id'
         );
         $saveOrder->execute([
             $orderNumber, $loggedInUser['id'] ?? null, $customerName,
@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             (int)$anonymousSender, checkoutDecimal($totals['subtotal']), checkoutDecimal($totals['discount']),
             checkoutDecimal($totals['fee']), $promo === '' ? null : $promo,
         ]);
-        $orderId = $pdo->lastInsertId();
+        $orderId = (int)$saveOrder->fetchColumn();
         $saveItem = $pdo->prepare(
             'INSERT INTO order_items (order_id, product_id, product_name, quantity, unit_price_php, stock_deducted)
              VALUES (?, ?, ?, ?, ?, ?)'
