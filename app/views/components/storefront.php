@@ -159,6 +159,7 @@ function storeContrastText(string $hex): string
 
 function renderStorefrontHead(bool $includeCatalog = true): void
 {
+    echo '<link rel="icon" type="image/png" sizes="48x48" href="', storeAsset('images/bloomco-favicon.png'), '">';
     echo '<link rel="stylesheet" href="', storeAsset('assets/css/storefront.css'), '">';
     echo '<link rel="stylesheet" href="', storeAsset('assets/css/bloomco-ui.css'), '">';
     echo '<script src="', storeAsset('assets/js/store-ui.js'), '" defer></script>';
