@@ -1,5 +1,5 @@
 <?php
-startBloomcoSession();
+resumeBloomcoSession();
 require_once BLOOMCO_APP . '/views/components/storefront.php';
 $loggedInUser = $_SESSION['bloomco_user'] ?? null;
 $reviews = db()->query('SELECT display_name, rating, comment FROM customer_reviews WHERE is_approved

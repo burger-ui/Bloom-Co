@@ -5,6 +5,7 @@ final class BloomcoPostgresSessions implements SessionHandlerInterface, SessionU
 {
     private ?PDO $connection = null;
     private array $locks = [];
+    private array $loaded = [];
 
     public function open(string $path, string $name): bool
     {
@@ -18,16 +19,13 @@ final class BloomcoPostgresSessions implements SessionHandlerInterface, SessionU
         } finally {
             $this->connection = null;
             $this->locks = [];
+            $this->loaded = [];
         }
     }
 
     public function read(string $id): string|false
     {
-        $key = $this->lock($id);
-        $query = $this->connection->prepare('SELECT data FROM bloomco_sessions
-            WHERE session_key = ? AND expires_at > statement_timestamp()');
-        $query->execute([$key]);
-        $data = $query->fetchColumn();
+        $data = $this->storedData($this->lock($id));
         return $data === false ? '' : base64_decode($data, true);
     }
 
@@ -37,14 +35,23 @@ final class BloomcoPostgresSessions implements SessionHandlerInterface, SessionU
         $query = $this->connection->prepare("INSERT INTO bloomco_sessions (session_key, data, expires_at)
             VALUES (?, ?, statement_timestamp() + CAST(? AS integer) * INTERVAL '1 second')
             ON CONFLICT (session_key) DO UPDATE SET data = EXCLUDED.data, expires_at = EXCLUDED.expires_at");
-        return $query->execute([$key, base64_encode($data), (int)ini_get('session.gc_maxlifetime')]);
+        $encoded = base64_encode($data);
+        $written = $query->execute([$key, $encoded, (int)ini_get('session.gc_maxlifetime')]);
+        if ($written) {
+            $this->loaded[$key] = $encoded;
+        }
+        return $written;
     }
 
     public function destroy(string $id): bool
     {
         $key = $this->lock($id);
         $query = $this->connection->prepare('DELETE FROM bloomco_sessions WHERE session_key = ?');
-        return $query->execute([$key]);
+        $deleted = $query->execute([$key]);
+        if ($deleted) {
+            $this->loaded[$key] = false;
+        }
+        return $deleted;
     }
 
     public function gc(int $max_lifetime): int|false
@@ -57,16 +64,23 @@ final class BloomcoPostgresSessions implements SessionHandlerInterface, SessionU
 
     public function validateId(string $id): bool
     {
-        $key = $this->lock($id);
-        $query = $this->connection->prepare('SELECT 1 FROM bloomco_sessions
-            WHERE session_key = ? AND expires_at > statement_timestamp()');
-        $query->execute([$key]);
-        return $query->fetchColumn() !== false;
+        return $this->storedData($this->lock($id)) !== false;
     }
 
     public function updateTimestamp(string $id, string $data): bool
     {
         return $this->write($id, $data);
+    }
+
+    private function storedData(string $key): string|false
+    {
+        if (!isset($this->loaded[$key])) {
+            $query = $this->connection->prepare('SELECT data FROM bloomco_sessions
+                WHERE session_key = ? AND expires_at > statement_timestamp()');
+            $query->execute([$key]);
+            $this->loaded[$key] = $query->fetchColumn();
+        }
+        return $this->loaded[$key];
     }
 
     private function database(): PDO

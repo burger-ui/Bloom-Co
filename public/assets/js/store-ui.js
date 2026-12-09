@@ -4,6 +4,56 @@ const storeNav = document.getElementById("storeNav");
 const storeAccount = document.querySelector(".account-menu");
 document.getElementById("main")?.setAttribute("tabindex", "-1");
 
+const storePageLoader = document.createElement("div");
+storePageLoader.className = "store-page-loader";
+storePageLoader.hidden = true;
+storePageLoader.innerHTML = '<div class="store-page-loader-panel"><span class="store-page-loader-spinner" aria-hidden="true"></span><span role="status"></span></div>';
+document.body.append(storePageLoader);
+const storePageStatus = storePageLoader.querySelector('[role="status"]');
+let storePageDelay;
+let storePageFallback;
+
+function resetStorePageLoader() {
+  clearTimeout(storePageDelay);
+  clearTimeout(storePageFallback);
+  storePageLoader.hidden = true;
+  storePageStatus.textContent = "";
+}
+
+function showStorePageLoader() {
+  clearTimeout(storePageDelay);
+  clearTimeout(storePageFallback);
+  storePageDelay = setTimeout(() => {
+    storePageLoader.hidden = false;
+    storePageStatus.textContent = "Loading page…";
+  }, 140);
+  storePageFallback = setTimeout(resetStorePageLoader, 15000);
+}
+
+window.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.("a[href]");
+  if (!link || link.hasAttribute("download") || (link.target && link.target.toLowerCase() !== "_self")) return;
+  const destination = new URL(link.href, location.href);
+  if (destination.origin !== location.origin || !["http:", "https:"].includes(destination.protocol)) return;
+  if (link.getAttribute("href").startsWith("#") ||
+    (destination.pathname === location.pathname && destination.search === location.search && (destination.hash || location.hash))) return;
+  showStorePageLoader();
+});
+
+window.addEventListener("submit", (event) => {
+  const form = event.target;
+  const submitter = event.submitter;
+  const target = submitter?.getAttribute("formtarget") ?? form.target;
+  const method = submitter?.getAttribute("formmethod") ?? form.method;
+  if (event.defaultPrevented || method.toLowerCase() === "dialog" || (target && target.toLowerCase() !== "_self")) return;
+  const action = submitter?.getAttribute("formaction") ?? form.action;
+  if (new URL(action, location.href).origin === location.origin) showStorePageLoader();
+});
+
+window.addEventListener("pagehide", resetStorePageLoader);
+window.addEventListener("pageshow", resetStorePageLoader);
+
 function setStoreMenu(open) {
   if (!storeMenuButton || !storeNav) return;
   storeNav.toggleAttribute("data-open", open);
@@ -189,9 +239,6 @@ window.addEventListener("pageshow", () => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (!("CSSViewTransitionRule" in window)) {
-    document.querySelector("main")?.classList.add("store-page-arrival");
-  }
   if (!("IntersectionObserver" in window)) return;
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");

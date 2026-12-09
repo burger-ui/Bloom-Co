@@ -1,6 +1,15 @@
 <?php
 declare(strict_types=1);
 
+function resumeBloomcoSession(): void
+{
+    if (isset($_COOKIE[session_name()])) {
+        startBloomcoSession();
+    } else {
+        header('Cache-Control: private, no-cache');
+    }
+}
+
 function startBloomcoSession(): void
 {
     $https = strtolower((string) ($_SERVER['HTTPS'] ?? ''));

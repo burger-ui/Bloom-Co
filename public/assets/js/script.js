@@ -671,8 +671,11 @@ if (placeOrderBtn) {
     try {
       if (!await cartSave) saveBag(bag);
       if (await cartSave) {
-        if (document.getElementById("paymentForm")) cartDrawer.close();
-        else window.location.href = "payment.php";
+        cartDrawer.close();
+        if (!document.getElementById("paymentForm")) {
+          showStorePageLoader();
+          window.location.assign("payment.php");
+        }
       }
     } finally {
       setStoreBusy(placeOrderBtn, false);

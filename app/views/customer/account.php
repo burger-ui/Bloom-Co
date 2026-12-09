@@ -161,7 +161,7 @@
               <?php renderCustomerOrder($order, customerOrderItems($pdo, (int)$order['id'])); ?>
               <form method="post" action="account.php#orders" class="customer-actions">
                 <?= $csrf ?><input type="hidden" name="id" value="<?= (int)$order['id'] ?>">
-                <a href="receipt.php?order=<?= rawurlencode($order['order_number']) ?>&amp;download=1">Download receipt</a>
+                <a href="receipt.php?order=<?= rawurlencode($order['order_number']) ?>&amp;download=1" download>Download receipt</a>
                 <button type="button" class="account-secondary-button" data-account-copy="<?= siteEscape($order['order_number']) ?>" hidden>Copy order number</button>
                 <button type="submit" name="action" value="reorder" class="btn-rose">Reorder</button>
                 <?php if (in_array($order['status'], ['Pending', 'Confirmed'], true)): ?>
