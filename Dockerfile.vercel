@@ -1,0 +1,23 @@
+FROM php:8.4-apache-bookworm
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates libpq-dev libonig-dev libcurl4-openssl-dev; \
+    for extension in pdo_pgsql mbstring curl; do \
+        if ! php -m | grep -Fxi "$extension"; then docker-php-ext-install "$extension"; fi; \
+    done; \
+    rm -rf /var/lib/apt/lists/*; \
+    cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"; \
+    printf 'session.gc_probability=1\nsession.gc_divisor=100\n' > "$PHP_INI_DIR/conf.d/bloomco.ini"
+
+WORKDIR /var/www/html
+COPY deploy/bloomco.apache.conf /etc/apache2/sites-available/000-default.conf
+COPY deploy/supabase-ca.crt /etc/bloomco/supabase-ca.crt
+COPY app/ ./app/
+COPY public/ ./public/
+
+ENV BLOOMCO_SESSION_STORE=pgsql \
+    DB_SSLMODE=verify-full \
+    DB_SSLROOTCERT=/etc/bloomco/supabase-ca.crt
+
+EXPOSE 80

@@ -79,8 +79,8 @@ function adminConfigureCheckout(PDO $pdo, string $action, array $input): void
             throw new InvalidArgumentException('Enter a promo code and a percentage from 1 to 100.');
         }
         $pdo->prepare('INSERT INTO promo_codes (code, percent_off, is_active) VALUES (?, ?, ?)
-                       ON DUPLICATE KEY UPDATE percent_off = ?, is_active = ?')
-            ->execute([$code, $percent, $active, $percent, $active]);
+                       ON CONFLICT (code) DO UPDATE SET percent_off = EXCLUDED.percent_off, is_active = EXCLUDED.is_active')
+            ->execute([$code, $percent, $active]);
         return;
     }
 
@@ -91,7 +91,7 @@ function adminConfigureCheckout(PDO $pdo, string $action, array $input): void
     }
     if ($action === 'checkout_blackout') {
         $sql = adminInput($input, 'blocked') === '1'
-            ? 'INSERT INTO fulfillment_blackouts (blackout_date) VALUES (?) ON DUPLICATE KEY UPDATE blackout_date = blackout_date'
+            ? 'INSERT INTO fulfillment_blackouts (blackout_date) VALUES (?) ON CONFLICT (blackout_date) DO NOTHING'
             : 'DELETE FROM fulfillment_blackouts WHERE blackout_date = ?';
         $pdo->prepare($sql)->execute([$date]);
         return;
@@ -103,7 +103,7 @@ function adminConfigureCheckout(PDO $pdo, string $action, array $input): void
         throw new InvalidArgumentException('Choose a time slot and enter a capacity from 0 to 500.');
     }
     $pdo->prepare('INSERT INTO fulfillment_slots (fulfillment_date, slot_code, capacity) VALUES (?, ?, ?)
-                   ON DUPLICATE KEY UPDATE capacity = ?')->execute([$date, $slot, $capacity, $capacity]);
+                   ON CONFLICT (fulfillment_date, slot_code) DO UPDATE SET capacity = EXCLUDED.capacity')->execute([$date, $slot, $capacity]);
 }
 
 function adminStock(string $value): ?int
@@ -228,9 +228,9 @@ function adminSaveSettings(PDO $pdo, array $settings, array $definitions): void
     $pdo->beginTransaction();
     try {
         $statement = $pdo->prepare('INSERT INTO site_settings (setting_key, setting_value)
-            VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?');
+            VALUES (?, ?) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value');
         foreach ($values as $key => $value) {
-            $statement->execute([$key, $value, $value]);
+            $statement->execute([$key, $value]);
         }
         $pdo->commit();
     } catch (Throwable $exception) {
@@ -281,7 +281,7 @@ function adminCategory(PDO $pdo, array $input): string
         return 'Category renamed.';
     }
     if ($do === 'toggle') {
-        $pdo->prepare('UPDATE categories SET is_visible = 1 - is_visible WHERE id = ?')->execute([$id]);
+        $pdo->prepare('UPDATE categories SET is_visible = NOT is_visible WHERE id = ?')->execute([$id]);
         return 'Category visibility changed.';
     }
     if ($do === 'delete') {

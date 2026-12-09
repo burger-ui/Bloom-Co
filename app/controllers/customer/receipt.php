@@ -21,7 +21,7 @@ if ($guestConfirmation && !$justOrdered) {
     exit('Order not found.');
 }
 
-$find = db()->prepare('SELECT * FROM orders WHERE order_number = ? AND user_id <=> ?');
+$find = db()->prepare('SELECT * FROM orders WHERE order_number = ? AND user_id IS NOT DISTINCT FROM ?');
 $find->execute([$number, $userId]);
 $order = $find->fetch(PDO::FETCH_ASSOC);
 if (!$order) {

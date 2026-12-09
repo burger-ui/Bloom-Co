@@ -14,8 +14,8 @@ function saveCustomerCart(int $userId, array $items): void
 {
     $json = json_encode($items, JSON_THROW_ON_ERROR);
     $statement = db()->prepare('INSERT INTO customer_carts (user_id, items_json) VALUES (?, ?)
-                                ON DUPLICATE KEY UPDATE items_json = ?');
-    $statement->execute([$userId, $json, $json]);
+                                ON CONFLICT (user_id) DO UPDATE SET items_json = EXCLUDED.items_json');
+    $statement->execute([$userId, $json]);
 }
 
 function clearCustomerCart(int $userId): void

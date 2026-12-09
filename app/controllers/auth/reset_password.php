@@ -25,7 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo = db();
             $pdo->beginTransaction();
             try {
-                $find = $pdo->prepare('SELECT user_id FROM password_reset_tokens WHERE token_hash = ? AND expires_at > UTC_TIMESTAMP() FOR UPDATE');
+                $find = $pdo->prepare("SELECT user_id FROM password_reset_tokens WHERE token_hash = ?
+                    AND expires_at > (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') FOR UPDATE");
                 $find->execute([hash('sha256', $token)]);
                 $id = $find->fetchColumn();
                 if ($id === false) {
@@ -60,10 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($id !== false) {
                     $resetToken = bin2hex(random_bytes(32));
                     $hash = hash('sha256', $resetToken);
-                    $save = $pdo->prepare('INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
-                        VALUES (?, ?, UTC_TIMESTAMP() + INTERVAL 30 MINUTE)
-                        ON DUPLICATE KEY UPDATE token_hash = IF(expires_at <= UTC_TIMESTAMP() + INTERVAL 29 MINUTE, VALUES(token_hash), token_hash),
-                            expires_at = IF(expires_at <= UTC_TIMESTAMP() + INTERVAL 29 MINUTE, VALUES(expires_at), expires_at)');
+                    $save = $pdo->prepare("INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
+                        VALUES (?, ?, (CURRENT_TIMESTAMP AT TIME ZONE 'UTC') + INTERVAL '30 minutes')
+                        ON CONFLICT (user_id) DO UPDATE SET token_hash = EXCLUDED.token_hash, expires_at = EXCLUDED.expires_at
+                        WHERE password_reset_tokens.expires_at <= EXCLUDED.expires_at - INTERVAL '1 minute'");
                     $save->execute([$id, $hash]);
                     if ($save->rowCount() !== 0) {
                         $url = $base . '/reset_password.php?token=' . $resetToken;

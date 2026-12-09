@@ -83,8 +83,8 @@ function checkoutTotals(PDO $db, array $quantities, string $promo, string $fulfi
     }
     $find = $db->prepare(
         'SELECT id, name, price_php, stock_quantity, available_tomorrow,
-            COALESCE(IF(sale_price_php < price_php, sale_price_php, NULL), price_php) AS effective_price
-         FROM products WHERE id = ? AND is_active = 1' . ($lock ? ' FOR UPDATE' : '')
+            LEAST(sale_price_php, price_php) AS effective_price
+         FROM products WHERE id = ? AND is_active' . ($lock ? ' FOR UPDATE' : '')
     );
     $products = [];
     $subtotal = 0;
@@ -104,7 +104,7 @@ function checkoutTotals(PDO $db, array $quantities, string $promo, string $fulfi
         if (!preg_match('/\A[A-Z0-9_-]{1,32}\z/', $promo)) {
             throw new DomainException('Enter a valid promo code.');
         }
-        $lookup = $db->prepare('SELECT percent_off FROM promo_codes WHERE code = ? AND is_active = 1');
+        $lookup = $db->prepare('SELECT percent_off FROM promo_codes WHERE code = ? AND is_active');
         $lookup->execute([$promo]);
         $percent = $lookup->fetchColumn();
         if (!$percent) {
@@ -140,16 +140,17 @@ function checkoutReserveSlot(PDO $db, string $date, string $slot, array $product
         }
     }
     $create = $db->prepare('INSERT INTO fulfillment_slots (fulfillment_date, slot_code)
-                            VALUES (?, ?) ON DUPLICATE KEY UPDATE slot_code = slot_code');
+                            VALUES (?, ?) ON CONFLICT (fulfillment_date, slot_code) DO NOTHING');
     $create->execute([$date, $slot]);
     $lock = $db->prepare('SELECT capacity FROM fulfillment_slots
                           WHERE fulfillment_date = ? AND slot_code = ? FOR UPDATE');
     $lock->execute([$date, $slot]);
     $capacity = (int)$lock->fetchColumn();
-    $bookings = $db->prepare("SELECT id FROM orders WHERE fulfillment_date = ?
-                              AND fulfillment_slot = ? AND status <> 'Cancelled' FOR UPDATE");
+    // The slot lock serializes bookings for this date and time.
+    $bookings = $db->prepare("SELECT COUNT(*) FROM orders WHERE fulfillment_date = ?
+                              AND fulfillment_slot = ? AND status <> 'Cancelled'");
     $bookings->execute([$date, $slot]);
-    if (count($bookings->fetchAll(PDO::FETCH_COLUMN)) >= $capacity) {
+    if ((int)$bookings->fetchColumn() >= $capacity) {
         throw new DomainException('That time slot is full. Choose another time.');
     }
 }

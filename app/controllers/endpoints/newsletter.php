@@ -18,7 +18,7 @@ if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 try {
-    db()->prepare('INSERT INTO newsletter_subscribers (email) VALUES (?) ON DUPLICATE KEY UPDATE id = id')
+    db()->prepare('INSERT INTO newsletter_subscribers (email) VALUES (?) ON CONFLICT (email) DO NOTHING')
         ->execute([$email]);
     echo json_encode(['message' => 'Subscribed to BloomCo updates!']);
 } catch (PDOException $exception) {

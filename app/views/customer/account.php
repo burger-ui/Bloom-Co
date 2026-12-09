@@ -153,9 +153,9 @@
                 default => 'info',
             };
             ?>
-            <details id="order-<?= (int)$order['id'] ?>" class="account-saved-row" name="account-orders" data-order-row data-order-date="<?= siteEscape($order['created_at']) ?>" data-order-status="<?= siteEscape($status) ?>" data-order-search="<?= siteEscape($order['order_number'] . ' ' . $status) ?>">
+            <details id="order-<?= (int)$order['id'] ?>" class="account-saved-row" name="account-orders" data-order-row data-order-date="<?= siteEscape($order['placed_at']) ?>" data-order-status="<?= siteEscape($status) ?>" data-order-search="<?= siteEscape($order['order_number'] . ' ' . $status) ?>">
               <summary><span class="account-row-title"><?= siteEscape($order['order_number']) ?></span>
-                <span class="account-row-meta"><?= siteEscape(substr($order['created_at'], 0, 10)) ?></span>
+                <span class="account-row-meta"><?= siteEscape(substr($order['placed_at'], 0, 10)) ?></span>
                 <span class="account-order-status" data-notice="<?= $tone ?>"><?= siteEscape($status) ?></span>
               </summary>
               <?php renderCustomerOrder($order, customerOrderItems($pdo, (int)$order['id'])); ?>

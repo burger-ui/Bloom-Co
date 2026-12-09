@@ -4,12 +4,17 @@ declare(strict_types=1);
 function startBloomcoSession(): void
 {
     $https = strtolower((string) ($_SERVER['HTTPS'] ?? ''));
+    if (bloomcoConfig('BLOOMCO_SESSION_STORE') === 'pgsql') {
+        require_once BLOOMCO_APP . '/support/postgres_sessions.php';
+        session_set_save_handler(new BloomcoPostgresSessions(), true);
+    }
     session_start([
         'use_only_cookies' => 1,
         'use_strict_mode' => 1,
         'cookie_httponly' => 1,
         'cookie_samesite' => 'Lax',
-        'cookie_secure' => (bool) ini_get('session.cookie_secure') || ($https !== '' && $https !== 'off'),
+        'cookie_secure' => (bool) ini_get('session.cookie_secure') || ($https !== '' && $https !== 'off')
+            || str_starts_with(bloomcoBaseUrl(), 'https://'),
     ]);
 }
 

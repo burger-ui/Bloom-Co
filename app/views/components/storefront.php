@@ -65,6 +65,11 @@ function renderCustomerHeader(string $active = '', bool $shopping = false): void
         </div>
       </div>
     </header>
+    <?php if (bloomcoConfig('BLOOMCO_DEMO') === '1'): ?>
+      <aside class="section-wrap" aria-label="Demo notice">
+        <p>Demo storefront. Orders are for testing. Use sample contact and delivery details.</p>
+      </aside>
+    <?php endif; ?>
     <?php
 }
 

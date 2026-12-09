@@ -1,0 +1,10 @@
+.env*
+.git
+.agents
+.codex
+.aws
+storage
+node_modules
+*.bak
+*.log
+*.tmp

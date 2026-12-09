@@ -14,8 +14,9 @@ function cancelCustomerOrder(PDO $pdo, int $orderId): bool
             $pdo->rollBack();
             return false;
         }
-        $stock = $pdo->prepare('UPDATE products p JOIN order_items i ON i.product_id = p.id SET p.stock_quantity = p.stock_quantity + i.quantity
-            WHERE i.order_id = ? AND p.stock_quantity IS NOT NULL AND COALESCE(i.stock_deducted, 1) = 1');
+        $stock = $pdo->prepare('UPDATE products p SET stock_quantity = p.stock_quantity + i.quantity
+            FROM order_items i WHERE i.product_id = p.id AND i.order_id = ?
+            AND p.stock_quantity IS NOT NULL AND i.stock_deducted IS NOT FALSE');
         $stock->execute([$orderId]);
         $contact = $pdo->prepare("SELECT o.order_number, COALESCE(NULLIF(o.contact_email, ''), u.email) AS email
             FROM orders o LEFT JOIN users u ON u.id = o.user_id WHERE o.id = ?");
