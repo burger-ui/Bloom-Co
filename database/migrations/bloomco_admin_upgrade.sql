@@ -1,4 +1,3 @@
--- Apply to an existing BloomCo installation. Existing catalog data is preserved.
 USE bloomco_store;
 
 SET @bloomco_stock_sql = IF(
