@@ -40,46 +40,16 @@ $productFlags = [
 ];
 
 $pdo = db();
-$pdo->exec("CREATE TABLE IF NOT EXISTS admin_audit_logs (
-    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    user_id INT UNSIGNED NULL,
-    user_name VARCHAR(150) NOT NULL,
-    user_role ENUM('admin','staff','florist') NOT NULL,
-    action_category VARCHAR(60) NOT NULL,
-    action_type VARCHAR(80) NOT NULL,
-    item_affected VARCHAR(255) NOT NULL,
-    old_value TEXT NULL,
-    new_value TEXT NULL,
-    ip_address VARCHAR(45) NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_audit_created (created_at), INDEX idx_audit_role (user_role),
-    INDEX idx_audit_category (action_category), INDEX idx_audit_action (action_type)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+adminEnsureAuditTable($pdo);
 $currentAdmin = $_SESSION['bloomco_user'] ?? [];
 if (empty($_SESSION['bloomco_audit_login_logged'])) {
     adminWriteAudit($pdo, 'Account', 'Admin Login', 'Account: ' . (string)($currentAdmin['email'] ?? $currentAdmin['name'] ?? 'Administrator'), null, 'Session started');
     $_SESSION['bloomco_audit_login_logged'] = true;
 }
-$canViewAudit = ($currentAdmin['role'] ?? '') === 'admin';
-if (!$canViewAudit) {
-    $auditPermission = $pdo->prepare('SELECT is_enabled FROM role_permissions WHERE role = ? AND permission_key = ?');
-    $auditPermission->execute([(string)($currentAdmin['role'] ?? ''), 'audit_logs']);
-    $canViewAudit = (int)$auditPermission->fetchColumn() === 1;
-}
-
-$canViewSales = ($currentAdmin['role'] ?? '') === 'admin';
-if (!$canViewSales) {
-    $salesPermission = $pdo->prepare('SELECT is_enabled FROM role_permissions WHERE role = ? AND permission_key = ?');
-    $salesPermission->execute([(string)($currentAdmin['role'] ?? ''), 'dashboard_reports']);
-    $canViewSales = (int)$salesPermission->fetchColumn() === 1;
-}
-
-$canViewContent = ($currentAdmin['role'] ?? '') === 'admin';
-if (!$canViewContent) {
-    $contentPermission = $pdo->prepare('SELECT is_enabled FROM role_permissions WHERE role = ? AND permission_key = ?');
-    $contentPermission->execute([(string)($currentAdmin['role'] ?? ''), 'content_promotions']);
-    $canViewContent = (int)$contentPermission->fetchColumn() === 1;
-}
+$can = bloomcoAdminAccess();
+$canViewAudit = $can['audit'];
+$canViewSales = $can['reports'];
+$canViewContent = $can['content'];
 $definitions = siteSettingDefinitions();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
@@ -90,10 +60,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $requiredPermission = match ($action) {
             'product', 'category' => 'products_categories',
             'advance_order', 'update_payment', 'checkout_promo', 'checkout_blackout', 'checkout_capacity' => 'manage_orders',
-            'settings', 'review', 'content_save', 'content_promo', 'content_template' => 'content_promotions',
+            'settings', 'content_save', 'content_promo', 'content_template' => 'content_promotions',
+            'review' => 'reviews_messages',
             default => '',
         };
-        if ($requiredPermission !== '') requireBloomcoPermission($requiredPermission);
+        if ($requiredPermission !== '' && !bloomcoHasPermission($requiredPermission)) {
+            throw new InvalidArgumentException('Your account does not have permission to make that change.');
+        }
         if ($action === 'product') {
             $productId = (int)adminInput($_POST, 'id');
             $beforeProduct = null;
@@ -220,11 +193,11 @@ if ($orderNumber === '') {
     $orderQuery = $pdo->prepare($orderSelect . ' WHERE o.order_number = ?');
     $orderQuery->execute([$orderNumber]);
 }
-$orders = $orderQuery->fetchAll(PDO::FETCH_ASSOC);
+$orders = $can['view_orders'] ? $orderQuery->fetchAll(PDO::FETCH_ASSOC) : [];
 $totals = $pdo->query("SELECT COUNT(*) AS orders, SUM(CASE WHEN payment_status = 'Paid' THEN total_php ELSE 0 END) AS paid FROM orders")->fetch(PDO::FETCH_ASSOC);
-$messages = $pdo->query("SELECT name, email, inquiry_type, message, m.created_at AT TIME ZONE 'Asia/Manila' AS created_at
+$messages = !$can['reviews_messages'] ? [] : $pdo->query("SELECT name, email, inquiry_type, message, m.created_at AT TIME ZONE 'Asia/Manila' AS created_at
     FROM contact_messages m ORDER BY m.created_at DESC, m.id DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC);
-$messageCount = $pdo->query('SELECT COUNT(*) FROM contact_messages')->fetchColumn();
+$messageCount = $can['reviews_messages'] ? $pdo->query('SELECT COUNT(*) FROM contact_messages')->fetchColumn() : 0;
 $promoCodes = $pdo->query('SELECT code, percent_off, is_active FROM promo_codes ORDER BY code')->fetchAll(PDO::FETCH_ASSOC);
 $today = checkoutNow()->format('Y-m-d');
 $blackoutQuery = $pdo->prepare('SELECT blackout_date FROM fulfillment_blackouts WHERE blackout_date >= ? ORDER BY blackout_date');
@@ -248,7 +221,7 @@ sort($images, SORT_NATURAL | SORT_FLAG_CASE);
 $newProduct = array_fill_keys(array_keys($productFields), '') + ['id' => 0, 'stock_quantity' => null, 'sale_price_php' => null, 'is_active' => 1];
 $editForms = array_merge([$newProduct], $products);
 $openedProduct = is_string($_POST['id'] ?? null) ? (string)$_POST['id'] : '';
-$reviews = $pdo->query('SELECT id, display_name, rating, comment, is_approved FROM customer_reviews
+$reviews = !$can['reviews_messages'] ? [] : $pdo->query('SELECT id, display_name, rating, comment, is_approved FROM customer_reviews
     ORDER BY is_approved, created_at DESC')->fetchAll(PDO::FETCH_ASSOC);
 
 
@@ -270,17 +243,17 @@ $auditRole = in_array($_GET['role'] ?? 'All', ['All','admin','staff','florist'],
 $auditCategory = is_string($_GET['category'] ?? null) ? trim($_GET['category']) : 'All';
 $auditAction = is_string($_GET['action_type'] ?? null) ? trim($_GET['action_type']) : 'All';
 $auditSearch = is_string($_GET['q'] ?? null) ? mb_substr(trim($_GET['q']), 0, 100, 'UTF-8') : '';
-$auditWhere = ['created_at >= ?', 'created_at < DATE_ADD(?, INTERVAL 1 DAY)'];
+$auditWhere = ['created_at >= ?', 'created_at < CAST(? AS TIMESTAMP) + INTERVAL \'1 day\''];
 $auditParams = [$auditFrom . ' 00:00:00', $auditTo . ' 00:00:00'];
 if ($auditRole !== 'All') { $auditWhere[] = 'user_role = ?'; $auditParams[] = $auditRole; }
 if ($auditCategory !== 'All' && $auditCategory !== '') { $auditWhere[] = 'action_category = ?'; $auditParams[] = $auditCategory; }
 if ($auditAction !== 'All' && $auditAction !== '') { $auditWhere[] = 'action_type = ?'; $auditParams[] = $auditAction; }
-if ($auditSearch !== '') { $auditWhere[] = '(user_name LIKE ? OR item_affected LIKE ? OR action_type LIKE ? OR old_value LIKE ? OR new_value LIKE ?)'; for ($i=0;$i<5;$i++) $auditParams[] = '%' . $auditSearch . '%'; }
+if ($auditSearch !== '') { $auditWhere[] = '(user_name ILIKE ? OR item_affected ILIKE ? OR action_type ILIKE ? OR old_value ILIKE ? OR new_value ILIKE ?)'; for ($i=0;$i<5;$i++) $auditParams[] = '%' . $auditSearch . '%'; }
 $auditSqlWhere = implode(' AND ', $auditWhere);
 $auditCategories = $pdo->query('SELECT DISTINCT action_category FROM admin_audit_logs ORDER BY action_category')->fetchAll(PDO::FETCH_COLUMN);
 $auditActions = $pdo->query('SELECT DISTINCT action_type FROM admin_audit_logs ORDER BY action_type')->fetchAll(PDO::FETCH_COLUMN);
 if (isset($_GET['export']) && $_GET['export'] === 'csv') {
-    requireBloomcoPermission('audit_logs');
+    if (!$can['audit']) bloomcoDenyAccess();
     $export = $pdo->prepare('SELECT created_at,user_name,user_role,action_category,action_type,item_affected,old_value,new_value,ip_address FROM admin_audit_logs WHERE ' . $auditSqlWhere . ' ORDER BY created_at DESC,id DESC');
     $export->execute($auditParams);
     header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="bloomco-audit-logs.csv"');

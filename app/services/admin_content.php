@@ -50,8 +50,8 @@ function adminContentLoad(PDO $pdo): array
 
 function adminContentSet(PDO $pdo, string $key, string $value): void
 {
-    $pdo->prepare('INSERT INTO site_content (content_key, content_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE content_value = ?')
-        ->execute([$key, $value, $value]);
+    $pdo->prepare('INSERT INTO site_content (content_key, content_value) VALUES (?, ?) ON CONFLICT (content_key) DO UPDATE SET content_value = EXCLUDED.content_value')
+        ->execute([$key, $value]);
 }
 
 /** Validates and stores an uploaded banner; returns the new site path, or null when no file was sent. */
@@ -125,8 +125,8 @@ function adminContentSave(PDO $pdo, array $input, ?array $file): array
         foreach ($pages as $page => $html) {
             adminContentSet($pdo, 'page_' . $page, $html);
         }
-        $pdo->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = ?')
-            ->execute(['checkout_delivery_fee', $fee, $fee]);
+        $pdo->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON CONFLICT (setting_key) DO UPDATE SET setting_value = EXCLUDED.setting_value')
+            ->execute(['checkout_delivery_fee', $fee]);
         $pdo->commit();
     } catch (Throwable $exception) {
         if ($pdo->inTransaction()) {

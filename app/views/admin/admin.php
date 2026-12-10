@@ -117,10 +117,11 @@ $pendingReviews = count(array_filter($reviews, static fn($r) => !(int)$r['is_app
 $awaitingPayment = $orderNumber === '' ? count(array_filter($orders, static fn($o) => $o['payment_status'] === 'Pending'
     && $o['status'] !== 'Cancelled')) : null;
 $attention = [
-    ['Orders awaiting payment confirmation', $awaitingPayment, '#orders'],
-    ['Bouquets sold out', $soldOutCount, '#inventory'],
-    ['Reviews waiting for approval', $pendingReviews, '#reviews'],
+    $can['manage_orders'] ? ['Orders awaiting payment confirmation', $awaitingPayment, '#orders'] : null,
+    $can['products'] ? ['Bouquets sold out', $soldOutCount, '#inventory'] : null,
+    $can['reviews_messages'] ? ['Reviews waiting for approval', $pendingReviews, '#reviews'] : null,
 ];
+$attention = array_values(array_filter($attention));
 $needsAttention = array_filter($attention, static fn($item) => ($item[1] ?? 0) > 0);
 
 if ($sales !== null) {
@@ -201,11 +202,11 @@ $placeholders = [
       </header>
 
       <dl class="ad-metrics">
-        <div><dt>Orders</dt><dd><?= (int)($totals['orders'] ?? 0) ?></dd></div>
-        <div><dt>Paid sales</dt><dd><?= $e($money($totals['paid'] ?? 0)) ?></dd></div>
+        <?php if ($can['view_orders']): ?><div><dt>Orders</dt><dd><?= (int)($totals['orders'] ?? 0) ?></dd></div><?php endif; ?>
+        <?php if ($can['reports']): ?><div><dt>Paid sales</dt><dd><?= $e($money($totals['paid'] ?? 0)) ?></dd></div><?php endif; ?>
         <div><dt>Bouquets in the store</dt><dd><?= $liveCount ?></dd></div>
-        <div><dt>Total stock</dt><dd><?= number_format($totalStock) ?></dd></div>
-        <div><dt>Messages</dt><dd><?= (int)$messageCount ?></dd></div>
+        <?php if ($can['products']): ?><div><dt>Total stock</dt><dd><?= number_format($totalStock) ?></dd></div><?php endif; ?>
+        <?php if ($can['reviews_messages']): ?><div><dt>Messages</dt><dd><?= (int)$messageCount ?></dd></div><?php endif; ?>
       </dl>
 
       <div class="ad-grid">
@@ -223,6 +224,7 @@ $placeholders = [
           <?php if ($awaitingPayment !== null): ?><p class="ap-hint">Order counts cover the latest 50 orders.</p><?php endif; ?>
         </section>
 
+        <?php if ($can['view_orders']): ?>
         <section class="ad-panel" aria-labelledby="recentTitle">
           <h2 id="recentTitle">Latest orders</h2>
           <?php if (!$orders): ?>
@@ -246,8 +248,10 @@ $placeholders = [
             <p class="ap-hint"><a href="#orders">See all orders</a></p>
           <?php endif; ?>
         </section>
+        <?php endif; ?>
       </div>
 
+      <?php if ($can['reports']): ?>
       <section class="ad-panel ad-best" aria-labelledby="bestTitle">
         <h2 id="bestTitle">Top 3 best sellers</h2>
         <?php if (!$bestSellers): ?>
@@ -266,9 +270,11 @@ $placeholders = [
           <p class="ap-hint">Based on the latest 50 orders, not counting cancelled ones.</p>
         <?php endif; ?>
       </section>
+      <?php endif; ?>
     </section>
 
     <!-- Inventory -->
+    <?php if ($can['products']): ?>
     <section class="ad-view" id="inventory" data-view aria-labelledby="inventoryTitle" hidden>
       <header class="ad-head">
         <div>
@@ -307,8 +313,14 @@ $placeholders = [
         <p class="ap-empty" data-empty <?= $products ? 'hidden' : '' ?>><?= $products ? 'No bouquets match your search.' : 'No bouquets yet. Use Add bouquet to create the first one.' ?></p>
       </div>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="inventory" data-view data-no-search aria-labelledby="inventoryDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="inventoryDeniedTitle">Inventory</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Categories -->
+    <?php if ($can['products']): ?>
     <section class="ad-view" id="categories" data-view aria-labelledby="categoriesTitle" hidden>
       <header class="ad-head">
         <div>
@@ -382,8 +394,14 @@ $placeholders = [
         <p class="ap-empty" data-empty <?= $categories ? 'hidden' : '' ?>><?= $categories ? 'No categories match your search.' : 'No categories yet. Add one above.' ?></p>
       </div>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="categories" data-view data-no-search aria-labelledby="categoriesDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="categoriesDeniedTitle">Categories</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Orders -->
+    <?php if ($can['view_orders']): ?>
     <section class="ad-view" id="orders" data-view aria-labelledby="ordersTitle" hidden>
       <header class="ad-head">
         <div>
@@ -413,7 +431,7 @@ $placeholders = [
               $fulfillment = $o['fulfillment'] ?? 'Delivery';
               $schedule = $orderSchedule($o);
               $nextStatus = adminNextOrderStatus($status);
-              $payMoves = $status === 'Cancelled' ? [] : ($paymentMoves[$o['payment_status']] ?? []);
+              $payMoves = ($status === 'Cancelled' || !$can['manage_orders']) ? [] : ($paymentMoves[$o['payment_status']] ?? []);
               $payLabel = $o['payment_status'] === 'Pending' ? 'Unpaid' : $o['payment_status'];
               ?>
             <tr data-row data-search="<?= $e($lower($o['order_number'] . ' ' . $o['customer_name'] . ' ' . $o['payment_method'] . ' ' . $o['items'])) ?>">
@@ -442,7 +460,7 @@ $placeholders = [
               <td>
                 <?php $chip = $status === 'Delivered' ? 'delivered' : ($status === 'Cancelled' ? 'cancelled' : 'progress'); ?>
                 <span class="ap-chip <?= $chip === 'progress' ? 'ad-chip-progress' : 'ap-chip-' . $chip ?>"><?= $e($orderStatusText($status, $fulfillment)) ?></span>
-                <?php if ($nextStatus !== null): ?>
+                <?php if ($nextStatus !== null && $can['manage_orders']): ?>
                   <form method="post" action="<?= $e($ordersUrl) ?>" style="margin-top:.4rem" data-confirm="Mark order <?= $e($o['order_number']) ?> as <?= $e(checkoutStatusLabel($nextStatus, $fulfillment)) ?>? The customer is emailed.">
                     <?= $csrfField ?>
                     <input type="hidden" name="action" value="advance_order" />
@@ -460,8 +478,14 @@ $placeholders = [
         <p class="ap-empty" data-empty <?= $orders ? 'hidden' : '' ?>><?= $orders ? 'No orders match your search.' : ($orderNumber !== '' ? 'No order has that number.' : 'No orders yet. New orders appear here after checkout.') ?></p>
       </div>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="orders" data-view data-no-search aria-labelledby="ordersDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="ordersDeniedTitle">Orders</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Website settings -->
+    <?php if ($can['content']): ?>
     <section class="ad-view" id="website" data-view aria-labelledby="websiteTitle" hidden>
       <header class="ad-head">
         <div>
@@ -555,8 +579,14 @@ $placeholders = [
         <div class="ad-savebar"><button type="submit" class="ap-btn ap-btn-primary">Save website settings</button></div>
       </form>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="website" data-view data-no-search aria-labelledby="websiteDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="websiteDeniedTitle">Website</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Checkout settings -->
+    <?php if ($can['manage_orders']): ?>
     <section class="ad-view" id="checkout-settings" data-view aria-labelledby="checkoutTitle" hidden>
       <header class="ad-head">
         <div>
@@ -661,8 +691,14 @@ $placeholders = [
         </section>
       </div>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="checkout-settings" data-view data-no-search aria-labelledby="checkout-settingsDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="checkout-settingsDeniedTitle">Checkout settings</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Reviews -->
+    <?php if ($can['reviews_messages']): ?>
     <section class="ad-view" id="reviews" data-view aria-labelledby="reviewsTitle" hidden>
       <header class="ad-head">
         <div>
@@ -696,8 +732,14 @@ $placeholders = [
         <p class="ap-empty" data-empty <?= $reviews ? 'hidden' : '' ?>><?= $reviews ? 'No reviews match your search.' : 'No reviews yet. Signed-in customers can write one from the homepage.' ?></p>
       </div>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="reviews" data-view data-no-search aria-labelledby="reviewsDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="reviewsDeniedTitle">Reviews</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Messages -->
+    <?php if ($can['reviews_messages']): ?>
     <section class="ad-view" id="messages" data-view aria-labelledby="messagesTitle" hidden>
       <header class="ad-head">
         <div>
@@ -722,6 +764,11 @@ $placeholders = [
         <p class="ap-empty" data-empty <?= $messages ? 'hidden' : '' ?>><?= $messages ? 'No messages match your search.' : 'No messages yet. Contact form messages appear here.' ?></p>
       </div>
     </section>
+    <?php else: ?>
+    <section class="ad-view" id="messages" data-view data-no-search aria-labelledby="messagesDeniedTitle" hidden>
+      <div class="ad-placeholder" role="status"><h1 id="messagesDeniedTitle">Messages</h1><p>Your account does not have permission to view this section. Ask a Super Admin if you need access.</p><div class="ad-links"><a class="ap-btn ap-btn-primary" href="#overview">Back to Dashboard</a></div></div>
+    </section>
+    <?php endif; ?>
 
     <!-- Sales and Reports -->
     <section class="ad-view" id="sales" data-view data-no-search aria-labelledby="salesTitle" hidden>
@@ -913,7 +960,7 @@ $placeholders = [
       <?php if ($content === null): ?>
         <div class="ad-placeholder" role="status"><h1 id="contentTitle">Content and Promotions</h1><p>Your account does not have permission to edit content and promotions.</p></div>
       <?php elseif (!$content['ready']): ?>
-        <div class="ad-placeholder" role="status"><h1 id="contentTitle">Content and Promotions</h1><p>The database needs one more update before this page can be used. Run <code>database/migrations/bloomco_content_promotions_upgrade.sql</code> in phpMyAdmin, then reload.</p></div>
+        <div class="ad-placeholder" role="status"><h1 id="contentTitle">Content and Promotions</h1><p>The database needs one more update before this page can be used. Run <code>database/postgresql/admin_upgrade.sql</code> in pgAdmin or psql, then reload.</p></div>
       <?php else:
         $contentBannerSrc = $content['banner_image'] !== '' && is_file(BLOOMCO_PUBLIC . '/' . $content['banner_image']) ? $content['banner_image'] : '';
         $contentToday = checkoutNow()->format('Y-m-d');

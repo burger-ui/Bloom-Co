@@ -55,6 +55,13 @@ function renderAdminSidebar(string $active): void
         'reviews' => ['admin.php#reviews', 'Reviews'],
         'messages' => ['admin.php#messages', 'Messages'],
     ];
+    $can = bloomcoAdminAccess();
+    $needs = ['products' => 'products', 'categories' => 'products', 'sales' => 'reports', 'content' => 'content',
+        'roles' => 'roles', 'audit' => 'audit', 'orders' => 'view_orders', 'website' => 'content',
+        'checkout-settings' => 'manage_orders', 'reviews' => 'reviews_messages', 'messages' => 'reviews_messages'];
+    $allowed = static fn(string $key): bool => !isset($needs[$key]) || !empty($can[$needs[$key]]);
+    $links = array_filter($links, $allowed, ARRAY_FILTER_USE_KEY);
+    $settingsLinks = array_filter($settingsLinks, $allowed, ARRAY_FILTER_USE_KEY);
     ?>
     <link rel="stylesheet" href="<?= storeAsset('assets/css/admin-sidebar.css') ?>" />
     <!-- Admin theme (light/dark) styles and script live right here, so there are no extra files to upload. -->
@@ -298,6 +305,7 @@ function renderAdminSidebar(string $active): void
             <?= adminIcon($icon) ?> <span class="ap-nav-label"><?= siteEscape($label) ?></span>
           </a>
         <?php endforeach; ?>
+        <?php if ($settingsLinks): ?>
         <details<?= isset($settingsLinks[$active]) ? ' open' : '' ?>>
           <summary><?= adminIcon('settings') ?> <span class="ap-nav-label">Store settings</span></summary>
           <div class="ap-subnav">
@@ -306,6 +314,7 @@ function renderAdminSidebar(string $active): void
             <?php endforeach; ?>
           </div>
         </details>
+        <?php endif; ?>
       </nav>
       <div class="ap-side-foot">
         <a href="index.php" target="_blank" rel="noopener"><?= adminIcon('store') ?> View Store</a>

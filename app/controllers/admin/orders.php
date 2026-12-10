@@ -4,8 +4,7 @@ requireBloomcoAdmin();
 // Managing orders needs "Manage & Process Orders". "View Orders Only" can open the page but not change anything.
 $canManageOrders = bloomcoHasPermission('manage_orders');
 if (!$canManageOrders && !bloomcoHasPermission('view_orders')) {
-    http_response_code(403);
-    exit('You do not have permission to access this feature.');
+    bloomcoDenyAccess();
 }
 
 require_once BLOOMCO_APP . '/views/components/storefront.php';
@@ -79,7 +78,7 @@ $orders = $pdo->query("SELECT o.id, o.order_number, o.customer_name, o.contact_e
     o.delivery_address, o.card_note, o.anonymous_sender, $notesColumn AS internal_notes,
     o.payment_method, o.payment_status, o.total_php, o.status, o.created_at,
     o.fulfillment, o.fulfillment_date, o.fulfillment_slot,
-    (SELECT GROUP_CONCAT(CONCAT(i.quantity, ' × ', i.product_name) ORDER BY i.product_name SEPARATOR '||')
+    (SELECT STRING_AGG(CONCAT(i.quantity, ' × ', i.product_name), '||' ORDER BY i.product_name)
      FROM order_items i WHERE i.order_id = o.id) AS items
     FROM orders o ORDER BY o.created_at DESC, o.id DESC LIMIT 300")->fetchAll(PDO::FETCH_ASSOC);
 

@@ -34,6 +34,8 @@ function requireBloomcoAdmin(): void
         header('Location: login.php?admin=1');
         exit;
     }
+    require_once __DIR__ . '/schema.php';
+    bloomcoEnsureAdminSchema(db());
     $stmt = db()->prepare('SELECT role, is_active FROM users WHERE id = ?');
     $stmt->execute([$user['id']]);
     $account = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -60,7 +62,33 @@ function bloomcoHasPermission(string $permission): bool
 function requireBloomcoPermission(string $permission): void
 {
     if (!bloomcoHasPermission($permission)) {
-        http_response_code(403);
-        exit('You do not have permission to access this feature.');
+        bloomcoDenyAccess();
     }
+}
+
+/** Sends someone without access back to the dashboard with a message instead of a bare error page. */
+function bloomcoDenyAccess(string $message = 'Your account does not have permission to open that page.'): void
+{
+    $_SESSION['bloomco_admin_notice'] = $message;
+    header('Location: admin.php#overview', true, 303);
+    exit;
+}
+
+/** What the signed-in staff member may see and do, used by the sidebar and every admin page. */
+function bloomcoAdminAccess(): array
+{
+    static $access = null;
+    if ($access !== null) return $access;
+    $manage = bloomcoHasPermission('manage_orders');
+    return $access = [
+        'super_admin' => (($_SESSION['bloomco_user']['role'] ?? '') === 'admin'),
+        'reports' => bloomcoHasPermission('dashboard_reports'),
+        'products' => bloomcoHasPermission('products_categories'),
+        'manage_orders' => $manage,
+        'view_orders' => $manage || bloomcoHasPermission('view_orders'),
+        'content' => bloomcoHasPermission('content_promotions'),
+        'reviews_messages' => bloomcoHasPermission('reviews_messages'),
+        'audit' => bloomcoHasPermission('audit_logs'),
+        'roles' => (($_SESSION['bloomco_user']['role'] ?? '') === 'admin'),
+    ];
 }

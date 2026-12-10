@@ -13,7 +13,7 @@ const ADMIN_CARD_EDITABLE = ['Pending', 'Confirmed', 'Preparing'];
 function adminOrdersHaveNotes(PDO $pdo): bool
 {
     static $has;
-    return $has ??= (bool)$pdo->query("SHOW COLUMNS FROM orders LIKE 'internal_notes'")->fetch();
+    return $has ??= (bool)$pdo->query("SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'internal_notes'")->fetch();
 }
 
 function adminOrderId(array $input): int
@@ -75,9 +75,10 @@ function adminCancelOrder(PDO $pdo, array $input): string
         $refund = $order['payment_status'] === 'Paid';
         $pdo->prepare("UPDATE orders SET status = 'Cancelled', payment_status = ? WHERE id = ?")
             ->execute([$refund ? 'Refunded' : $order['payment_status'], $id]);
-        $pdo->prepare('UPDATE products p JOIN order_items i ON i.product_id = p.id
-            SET p.stock_quantity = p.stock_quantity + i.quantity
-            WHERE i.order_id = ? AND p.stock_quantity IS NOT NULL AND COALESCE(i.stock_deducted, 1) = 1')
+        $pdo->prepare('UPDATE products p SET stock_quantity = p.stock_quantity + t.qty
+            FROM (SELECT product_id, SUM(quantity) AS qty FROM order_items
+                  WHERE order_id = ? AND stock_deducted IS NOT FALSE GROUP BY product_id) t
+            WHERE t.product_id = p.id AND p.stock_quantity IS NOT NULL')
             ->execute([$id]);
         $contact = adminOrderContact($pdo, $id);
         $pdo->commit();
