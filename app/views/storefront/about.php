@@ -82,6 +82,10 @@
     </section>
   <?php endif; ?>
 
+  <?php if (($aboutExtra = contentPageHtml('about')) !== ''): ?>
+    <section class="section-wrap"><div class="info-box site-richtext"><?= $aboutExtra ?></div></section>
+  <?php endif; ?>
+
   </main>
   <dialog class="store-dialog gallery-dialog" id="storeGallery" aria-labelledby="storeGalleryTitle">
     <div class="store-dialog-header">

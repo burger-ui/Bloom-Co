@@ -1,6 +1,64 @@
 <?php
 declare(strict_types=1);
 
+
+/** Create the audit table if the database does not have it yet, so every admin page can log. */
+function adminEnsureAuditTable(PDO $pdo): void
+{
+    static $checked = false;
+    if ($checked) return;
+    $pdo->exec("CREATE TABLE IF NOT EXISTS admin_audit_logs (
+        id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        user_id INT UNSIGNED NULL,
+        user_name VARCHAR(150) NOT NULL,
+        user_role ENUM('admin','staff','florist') NOT NULL,
+        action_category VARCHAR(60) NOT NULL,
+        action_type VARCHAR(80) NOT NULL,
+        item_affected VARCHAR(255) NOT NULL,
+        old_value TEXT NULL,
+        new_value TEXT NULL,
+        ip_address VARCHAR(45) NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_audit_created (created_at), INDEX idx_audit_role (user_role),
+        INDEX idx_audit_category (action_category), INDEX idx_audit_action (action_type)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $checked = true;
+}
+
+/**
+ * Persist an immutable administrator activity event. A logging problem is written to the PHP error
+ * log and never undoes or blocks the change that was just saved.
+ */
+function adminWriteAudit(PDO $pdo, string $category, string $action, string $item, ?string $oldValue = null, ?string $newValue = null): void
+{
+    try {
+        adminEnsureAuditTable($pdo);
+        $user = $_SESSION['bloomco_user'] ?? [];
+        $statement = $pdo->prepare('INSERT INTO admin_audit_logs
+            (user_id, user_name, user_role, action_category, action_type, item_affected, old_value, new_value, ip_address)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $statement->execute([
+            isset($user['id']) ? (int)$user['id'] : null,
+            mb_substr((string)($user['name'] ?? 'Administrator'), 0, 150, 'UTF-8'),
+            in_array(($user['role'] ?? ''), ['admin', 'staff', 'florist'], true) ? $user['role'] : 'admin',
+            mb_substr($category, 0, 60, 'UTF-8'), mb_substr($action, 0, 80, 'UTF-8'),
+            mb_substr($item, 0, 255, 'UTF-8'), $oldValue, $newValue,
+            filter_var($_SERVER['REMOTE_ADDR'] ?? '', FILTER_VALIDATE_IP) ?: null,
+        ]);
+    } catch (Throwable $failure) {
+        error_log('BloomCo audit log write failed: ' . $failure->getMessage());
+    }
+}
+
+/** Short label for an order in the audit log, e.g. "Order BC-1042". */
+function adminOrderAuditLabel(PDO $pdo, int $id): string
+{
+    $lookup = $pdo->prepare('SELECT order_number FROM orders WHERE id = ?');
+    $lookup->execute([$id]);
+    $number = $lookup->fetchColumn();
+    return $number !== false && $number !== null ? 'Order ' . $number : 'Order #' . $id;
+}
+
 function adminEscape($value): string
 {
     return siteEscape((string)$value);

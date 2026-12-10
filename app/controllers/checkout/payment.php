@@ -37,12 +37,22 @@ $fullSlots = [];
 foreach ($slots->fetchAll(PDO::FETCH_ASSOC) as $slot) {
     $fullSlots[$slot['fulfillment_date']][] = $slot['slot_code'];
 }
-$cardPresets = [
-    'Birthday' => 'Happy birthday! Wishing you a wonderful day filled with joy.',
-    'Anniversary' => 'Happy anniversary! Here?s to many more wonderful moments together.',
-    'Get Well' => 'Thinking of you and wishing you a full and speedy recovery.',
-    'Sympathy' => 'Thinking of you and sending heartfelt condolences.',
-];
+// Greeting card messages are managed under Content and Promotions (card_templates table).
+$cardPresets = [];
+foreach (contentCardTemplates() ?? [
+    ['occasion' => 'Birthday', 'message' => 'Happy birthday! Wishing you a wonderful day filled with joy.'],
+    ['occasion' => 'Anniversary', 'message' => "Happy anniversary! Here's to many more wonderful moments together."],
+    ['occasion' => 'Get Well', 'message' => 'Thinking of you and wishing you a full and speedy recovery.'],
+    ['occasion' => 'Sympathy', 'message' => 'Thinking of you and sending heartfelt condolences.'],
+] as $template) {
+    $label = $template['occasion'];
+    for ($n = 2; isset($cardPresets[$label]); $n++) {
+        $label = $template['occasion'] . ' ' . $n;
+    }
+    if (mb_strlen($template['message'], 'UTF-8') <= CHECKOUT_CARD_LIMIT) {
+        $cardPresets[$label] = $template['message'];
+    }
+}
 $savedAddresses = [];
 if (isset($loggedInUser['id'])) {
     $addresses = db()->prepare('SELECT id, label, recipient_name, phone, address FROM customer_addresses WHERE user_id = ? ORDER BY label');

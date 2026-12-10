@@ -34,15 +34,33 @@ function requireBloomcoAdmin(): void
         header('Location: login.php?admin=1');
         exit;
     }
-    if (($user['role'] ?? '') === 'admin') {
-        $role = db()->prepare('SELECT role FROM users WHERE id = ?');
-        $role->execute([$user['id']]);
-        if ($role->fetchColumn() === 'admin') {
-            return;
-        }
-        unset($_SESSION['bloomco_user'], $_SESSION['bloomco_admin_csrf']);
-        session_regenerate_id(true);
+    $stmt = db()->prepare('SELECT role, is_active FROM users WHERE id = ?');
+    $stmt->execute([$user['id']]);
+    $account = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($account && (int)$account['is_active'] === 1 && in_array($account['role'], ['admin', 'staff', 'florist'], true)) {
+        $_SESSION['bloomco_user']['role'] = $account['role'];
+        return;
     }
+    unset($_SESSION['bloomco_user'], $_SESSION['bloomco_admin_csrf']);
+    session_regenerate_id(true);
     http_response_code(403);
     exit('Administrator access is required.');
+}
+
+/** True when the signed-in administrator holds the permission. Super Admins hold every permission. */
+function bloomcoHasPermission(string $permission): bool
+{
+    $user = $_SESSION['bloomco_user'] ?? [];
+    if (($user['role'] ?? '') === 'admin') return true;
+    $stmt = db()->prepare('SELECT is_enabled FROM role_permissions WHERE role = ? AND permission_key = ?');
+    $stmt->execute([(string)($user['role'] ?? ''), $permission]);
+    return (int)$stmt->fetchColumn() === 1;
+}
+
+function requireBloomcoPermission(string $permission): void
+{
+    if (!bloomcoHasPermission($permission)) {
+        http_response_code(403);
+        exit('You do not have permission to access this feature.');
+    }
 }

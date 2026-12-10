@@ -1,0 +1,354 @@
+/* BloomCo Audit Logs — rose, ivory, rounded dashboard UI. */
+.audit-view {
+  color: var(--ink-dark, #292126);
+}
+
+.audit-heading {
+  align-items: center;
+}
+
+.audit-heading h1 {
+  margin: 0;
+}
+
+.audit-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  background: #d987a0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.audit-export:hover {
+  background: #c76f8c;
+}
+
+.audit-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(290px, 1.7fr)
+    minmax(120px, 0.8fr)
+    minmax(140px, 1fr)
+    minmax(140px, 1fr)
+    minmax(180px, 1.3fr)
+    auto;
+  gap: 0.8rem;
+  align-items: start;
+  padding: 1.15rem;
+  margin: 1.2rem 0;
+  border: 1px solid #e8dfe3;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 5px 18px #37203108;
+}
+
+.audit-filters > * {
+  min-width: 0;
+}
+
+.audit-filters label {
+  display: grid;
+  align-content: start;
+  gap: 0.42rem;
+  min-width: 0;
+  color: #392d33;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.audit-filters label small {
+  color: #6f6268;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.audit-filters input,
+.audit-filters select {
+  width: 100%;
+  min-width: 0;
+  height: 2.55rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #dcd3d8;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #392d33;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.audit-date-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.audit-date-pair input {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 0.45rem;
+  font-size: 0.85rem;
+}
+
+.audit-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  align-self: start;
+  margin-top: 1.36rem;
+}
+
+.audit-filter-actions .ap-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.55rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.audit-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #ded6da;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 5px 18px #37203108;
+}
+
+.audit-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  font-family: inherit;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.audit-table :is(th, td, strong, small, span, b) {
+  font-family: inherit;
+}
+
+.audit-table strong {
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.audit-table th {
+  padding: 0.85rem 0.7rem;
+  background: #e9e5e6;
+  color: #292126;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.audit-table td {
+  padding: 0.9rem 0.7rem;
+  border-bottom: 1px solid #e8e2e5;
+  color: #3b3036;
+  vertical-align: middle;
+}
+
+.audit-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.audit-table tbody tr:hover {
+  background: #fff9fb;
+}
+
+.audit-table td small {
+  display: block;
+  margin-top: 0.22rem;
+  color: #6f6268;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.audit-timestamp {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.audit-action-tag {
+  display: inline-block;
+  padding: 0.25rem 0.48rem;
+  border-radius: 999px;
+  background: #f9edf1;
+  color: #87465d;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.audit-change {
+  min-width: 190px;
+  max-width: 250px;
+  overflow-wrap: anywhere;
+}
+
+.audit-change span {
+  display: inline;
+}
+
+.audit-change b {
+  padding: 0 0.3rem;
+  color: #bc8296;
+}
+
+.audit-empty {
+  padding: 2.2rem;
+  margin: 0;
+  color: #867980;
+  text-align: center;
+}
+
+.audit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.2rem;
+  color: #897d83;
+  font-size: 0.76rem;
+}
+
+.audit-pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.audit-pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.45rem;
+  color: #55464e;
+  text-decoration: none;
+}
+
+.audit-pagination a:hover,
+.audit-pagination a.is-current {
+  background: #d987a0;
+  color: #fff;
+}
+
+.audit-pagination a.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.audit-readonly {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e5dce0;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #6f6268;
+  font-size: 0.8rem;
+}
+
+.audit-readonly strong {
+  color: #4b3d44;
+  font-size: 0.8rem;
+}
+
+/* The sidebar takes about 300px, so switch to the compact filter layout below a 1500px window. */
+@media (max-width: 1500px) {
+  .audit-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .audit-filter-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .audit-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .audit-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audit-filter-actions {
+    grid-column: auto;
+    justify-content: stretch;
+  }
+
+  .audit-filter-actions .ap-btn {
+    flex: 1;
+  }
+
+  .audit-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .audit-pagination {
+    flex-wrap: wrap;
+  }
+}
+
+/* Dark theme */
+html[data-theme="dark"] .audit-filters,
+html[data-theme="dark"] .audit-table-wrap,
+html[data-theme="dark"] .audit-readonly {
+  background: var(--adm-surface);
+  border-color: var(--adm-line);
+}
+
+html[data-theme="dark"] .audit-filters label,
+html[data-theme="dark"] .audit-table td,
+html[data-theme="dark"] .audit-readonly {
+  color: var(--ink-dark);
+}
+
+html[data-theme="dark"] .audit-filters input,
+html[data-theme="dark"] .audit-filters select {
+  background: var(--adm-surface-2);
+  border-color: var(--adm-line);
+  color: var(--ink-dark);
+}
+
+html[data-theme="dark"] .audit-table th {
+  background: var(--adm-surface-2);
+  color: var(--ink-dark);
+}
+
+html[data-theme="dark"] .audit-table td {
+  border-color: var(--adm-line);
+}
+
+html[data-theme="dark"] .audit-table tbody tr:hover {
+  background: var(--adm-hover);
+}
+
+html[data-theme="dark"] .audit-pagination a {
+  color: var(--ink-dark);
+}

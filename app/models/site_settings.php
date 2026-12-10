@@ -94,3 +94,5 @@ function siteSettings(): array
     }
     return $settings;
 }
+
+require_once __DIR__ . '/site_content.php';
