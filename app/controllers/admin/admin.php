@@ -40,7 +40,6 @@ $productFlags = [
 ];
 
 $pdo = db();
-adminEnsureAuditTable($pdo);
 $currentAdmin = $_SESSION['bloomco_user'] ?? [];
 if (empty($_SESSION['bloomco_audit_login_logged'])) {
     adminWriteAudit($pdo, 'Account', 'Admin Login', 'Account: ' . (string)($currentAdmin['email'] ?? $currentAdmin['name'] ?? 'Administrator'), null, 'Session started');

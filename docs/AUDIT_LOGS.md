@@ -4,7 +4,7 @@ The Admin Dashboard includes a read-only Audit Logs view at `public/admin.php#au
 
 ## Database setup
 
-The dashboard creates `admin_audit_logs` if it does not exist. You can also apply the explicit migration in `database/migrations/bloomco_audit_logs_upgrade.sql` to provision the table ahead of time.
+Apply the PostgreSQL admin migration as the database owner to provision `admin_audit_logs` and give the app permission to read and append entries. [Admin migration](../database/postgresql/admin_upgrade.sql)
 
 ## Usage
 

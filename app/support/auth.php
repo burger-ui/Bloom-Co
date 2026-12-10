@@ -34,8 +34,6 @@ function requireBloomcoAdmin(): void
         header('Location: login.php?admin=1');
         exit;
     }
-    require_once __DIR__ . '/schema.php';
-    bloomcoEnsureAdminSchema(db());
     $stmt = db()->prepare('SELECT role, is_active FROM users WHERE id = ?');
     $stmt->execute([$user['id']]);
     $account = $stmt->fetch(PDO::FETCH_ASSOC);

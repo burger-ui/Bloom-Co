@@ -19,24 +19,6 @@ require_once BLOOMCO_APP . '/services/admin.php';
 require_once BLOOMCO_APP . '/views/admin/sidebar.php';
 
 $pdo = db();
-
-/**
- * Older databases may not have the roles migration applied yet (users.is_active, the florist role,
- * role_permissions). Bring them up to date so this page opens instead of failing with HTTP 500.
- */
-function rolesEnsureSchema(PDO $pdo): void
-{
-    require_once BLOOMCO_APP . '/support/schema.php';
-    bloomcoEnsureAdminSchema($pdo);
-}
-
-try {
-    rolesEnsureSchema($pdo);
-} catch (Throwable $exception) {
-    error_log('BloomCo roles schema check failed: ' . $exception->getMessage());
-    http_response_code(500);
-    exit('Admin & User Roles needs a database update. In phpMyAdmin, run database/migrations/bloomco_roles_upgrade.sql on bloomco_store, then reload this page.');
-}
 $_SESSION['bloomco_admin_csrf'] ??= bin2hex(random_bytes(32));
 $csrf = $_SESSION['bloomco_admin_csrf'];
 $notice = $_SESSION['bloomco_admin_notice'] ?? '';

@@ -5,7 +5,7 @@ BloomCo uses PHP sessions and PDO PostgreSQL. The migration combines the origina
 ## Set up Supabase
 
 1. Create an empty Supabase project. In **Connect**, copy the direct connection details for the migration account. From an IPv4-only network, use the shared **Session pooler** on port `5432`. For the PHP runtime, use direct on an IPv6-capable host or the shared session pooler on IPv4. A shared pooler username is `<role>.<project-ref>`. The direct username is the role name. [Supabase connection modes](https://supabase.com/docs/guides/database/connecting-to-postgres)
-2. In the Supabase SQL Editor, execute the full schema file as the owner. With `psql`, use the owner connection and run `psql -X -v ON_ERROR_STOP=1 -f database/postgresql/schema.sql`. Use an empty target with ICU support. [PostgreSQL schema](../database/postgresql/schema.sql)
+2. In the Supabase SQL Editor, execute the full schema file as the owner, then execute the admin migration. For an existing database with the base schema already installed, apply the admin migration alone. With `psql`, use the owner connection and run `psql -X -v ON_ERROR_STOP=1 -f database/postgresql/schema.sql -f database/postgresql/admin_upgrade.sql` for a fresh installation. Use PostgreSQL with ICU support. [PostgreSQL schema](../database/postgresql/schema.sql) · [Admin migration](../database/postgresql/admin_upgrade.sql)
 3. Create a login for PHP and grant it the `bloomco_runtime` role. In `psql`, run the following as the schema owner. For the Supabase SQL Editor, run the SQL statements there and set the login's password securely in PostgreSQL. `\password` is a `psql` command that prompts without adding the password to SQL history.
 
    ```sql

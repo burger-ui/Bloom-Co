@@ -1,5 +1,6 @@
 -- BloomCo admin upgrade for PostgreSQL (roles, audit logs, content & promotions).
--- Safe to run more than once:  psql -U postgres -d bloomco -f database/postgresql/admin_upgrade.sql
+-- Run as the schema owner after schema.sql. The migration can be rerun.
+BEGIN;
 
 -- Roles: staff/florist accounts and an active flag
 ALTER TABLE public.users ADD COLUMN IF NOT EXISTS is_active SMALLINT NOT NULL DEFAULT 1;
@@ -70,3 +71,42 @@ WHERE NOT EXISTS (SELECT 1 FROM public.card_templates);
 
 -- Internal notes on orders (Orders page)
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS internal_notes VARCHAR(1000) NULL;
+
+-- Give the application the permissions it needs without exposing admin data to the Data API.
+DO $$
+DECLARE
+  item RECORD;
+  api_role TEXT;
+  sequence_name REGCLASS;
+BEGIN
+  FOR item IN SELECT * FROM (VALUES
+    ('role_permissions', 'SELECT, INSERT, UPDATE', false),
+    ('admin_audit_logs', 'SELECT, INSERT', true),
+    ('site_content', 'SELECT, INSERT, UPDATE', false),
+    ('card_templates', 'SELECT, INSERT, UPDATE, DELETE', true)
+  ) AS permissions(table_name, rights, has_identity)
+  LOOP
+    IF item.has_identity THEN
+      sequence_name := pg_get_serial_sequence(format('public.%I', item.table_name), 'id')::REGCLASS;
+      EXECUTE format('REVOKE ALL ON SEQUENCE %s FROM PUBLIC', sequence_name);
+    END IF;
+    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', item.table_name);
+    EXECUTE format('DROP POLICY IF EXISTS bloomco_php ON public.%I', item.table_name);
+    EXECUTE format('CREATE POLICY bloomco_php ON public.%I FOR ALL TO bloomco_runtime USING (true) WITH CHECK (true)', item.table_name);
+    EXECUTE format('REVOKE ALL ON TABLE public.%I FROM PUBLIC', item.table_name);
+    FOR api_role IN SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated', 'service_role')
+    LOOP
+      EXECUTE format('REVOKE ALL ON TABLE public.%I FROM %I', item.table_name, api_role);
+      IF item.has_identity THEN
+        EXECUTE format('REVOKE ALL ON SEQUENCE %s FROM %I', sequence_name, api_role);
+      END IF;
+    END LOOP;
+    EXECUTE format('GRANT %s ON TABLE public.%I TO bloomco_runtime', item.rights, item.table_name);
+    IF item.has_identity THEN
+      EXECUTE format('GRANT USAGE ON SEQUENCE %s TO bloomco_runtime', sequence_name);
+    END IF;
+  END LOOP;
+END;
+$$;
+
+COMMIT;
