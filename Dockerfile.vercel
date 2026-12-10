@@ -21,3 +21,4 @@ ENV BLOOMCO_SESSION_STORE=pgsql \
     DB_SSLROOTCERT=/etc/bloomco/supabase-ca.crt
 
 EXPOSE 80
+    
