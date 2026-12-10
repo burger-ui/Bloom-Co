@@ -4,7 +4,7 @@ startBloomcoSession();
 header('Cache-Control: no-store');
 
 $destination = match ($_SESSION['bloomco_user']['role'] ?? null) {
-    'admin' => 'admin.php#orders',
+    'admin', 'staff', 'florist' => 'admin_orders.php',
     'customer' => 'account.php#orders',
     default => 'login.php?orders=1',
 };

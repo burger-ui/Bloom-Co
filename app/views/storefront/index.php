@@ -10,6 +10,7 @@
 </head>
 <body data-page="home">
   <?php renderCustomerHeader('index.php', true); ?>
+  <?php renderAnnouncementBanner(); ?>
   <div class="cursor-petals-layer" id="cursorPetalsLayer" aria-hidden="true"></div>
   <main id="main" class="store-main">
 

@@ -70,14 +70,20 @@
   <section class="section-wrap">
     <h2 class="section-heading">Frequently Asked Questions</h2>
     <div class="info-box faq-panel">
-      <?php foreach (['contact_faq_delivery' => 'How does delivery work?', 'contact_faq_substitutions' => 'Can you substitute flowers?', 'contact_faq_refunds' => 'How do I request a refund?'] as $key => $question): ?>
+      <?php if (($customFaq = contentPageHtml('faq')) !== ''): ?>
+        <div class="site-richtext"><?= $customFaq ?></div>
+      <?php else: foreach (['contact_faq_delivery' => 'How does delivery work?', 'contact_faq_substitutions' => 'Can you substitute flowers?', 'contact_faq_refunds' => 'How do I request a refund?'] as $key => $question): ?>
         <details name="contact-faq">
           <summary><?= siteEscape($question) ?></summary>
           <p><?= siteLines($key) ?></p>
         </details>
-      <?php endforeach; ?>
+      <?php endforeach; endif; ?>
     </div>
   </section>
+
+  <?php if (($contactExtra = contentPageHtml('contact')) !== ''): ?>
+    <section class="section-wrap"><div class="info-box site-richtext"><?= $contactExtra ?></div></section>
+  <?php endif; ?>
 
   </main>
   <?php renderStorefrontFooter(); ?>

@@ -420,3 +420,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .store-dialog[open] { animation: none; }
   .bouquet-photo img { transition: none; }
 }
+
+/* Content and Promotions: announcement banner and admin-edited page text */
+.site-announcement { margin: 0; padding: 1.1rem 1.25rem; text-align: center; background: var(--store-plum, #663747); color: #fff; }
+.site-announcement.has-image { padding: 2.6rem 1.25rem; background-size: cover; background-position: center; }
+.site-announcement p { margin: 0 auto; max-width: 52rem; font: 600 1.15rem/1.4 var(--font-serif, Georgia, serif); }
+.site-richtext { line-height: 1.7; overflow-wrap: anywhere; }
+.site-richtext :is(h2, h3) { margin: 1rem 0 .4rem; font-family: var(--font-serif, Georgia, serif); }
+.site-richtext :is(ul, ol) { padding-left: 1.4rem; }
+.site-richtext img { max-width: 100%; height: auto; border-radius: 12px; }
+.site-richtext a { color: inherit; text-decoration: underline; }

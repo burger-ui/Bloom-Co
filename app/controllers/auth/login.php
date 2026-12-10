@@ -37,10 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $account = ['id' => (int) $insert->fetchColumn(), 'full_name' => $fullName, 'email' => $email, 'role' => 'customer'];
                 }
             } else {
-                $select = db()->prepare('SELECT id, full_name, email, password_hash, role FROM users WHERE email = ?');
+                $select = db()->prepare('SELECT id, full_name, email, password_hash, role, is_active FROM users WHERE email = ?');
                 $select->execute([$email]);
                 $candidate = $select->fetch(PDO::FETCH_ASSOC);
-                if (password_verify($password, $candidate['password_hash'] ?? '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.') && $candidate) {
+                if ($candidate && password_verify($password, $candidate['password_hash']) && (int)$candidate['is_active'] === 1) {
                     $account = $candidate;
                 } else {
                     $statusMsg = 'Email or password is incorrect.';
@@ -67,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ];
         $_SESSION['bloomco_auth_notice'] = $mode === 'signup' ? 'Your account has been created.' : 'You are signed in.';
         $destination = match (true) {
-            $account['role'] === 'admin' => 'admin.php',
+            in_array($account['role'], ['admin', 'staff', 'florist'], true) => 'admin.php',
             $needsOrders, $mode === 'signup' => 'account.php',
             default => 'index.php',
         };

@@ -221,7 +221,8 @@ function renderStorefrontHead(bool $includeCatalog = true): void
         '</script>';
     echo '<template id="bloomcoDrawerFields">',
         '<p id="cartFeedback" role="status"></p>',
-        '<p class="drawer-estimate">Delivery estimate: &#8369;', number_format(checkoutDeliveryCents() / 100, 2), ' · free pickup</p>',
+        '<p class="drawer-estimate">Delivery estimate: &#8369;', number_format(checkoutDeliveryCents() / 100, 2), ' · free pickup',
+        contentFreeDeliveryCents() > 0 ? ' · free delivery over &#8369;' . number_format(contentFreeDeliveryCents() / 100, 2) : '', '</p>',
         '<details class="drawer-extras"><summary>Promo code or greeting card</summary>',
         '<div class="input-group"><label for="drawerPromo">Promo code</label><input id="drawerPromo" maxlength="32" autocomplete="off"></div>',
         '<div class="input-group"><label for="drawerGreeting">Greeting card message</label>',
