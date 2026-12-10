@@ -4,6 +4,6 @@ RewriteEngine On
 
 RewriteRule ^$ public/index.php [END]
 RewriteRule ^((?:index|about|products|contact|login|logout|signup|reset_password|account|track|receipt|admin|admin_products|admin_categories|admin_orders|admin_roles|payment|cart|checkout_quote|newsletter|review)\.php)$ public/$1 [END]
-RewriteRule ^(assets/css/(?:style|storefront|catalog|customer-account|bloomco-ui|admin|admin-products|admin-manage|admin-dashboard|admin-sidebar|admin-roles|admin-audit|admin-content)\.css|assets/js/(?:script|store-ui|checkout|account|auth|admin|admin-manage|admin-dashboard|admin-content)\.js)$ public/$1 [END]
+RewriteRule ^(assets/css/(?:style|storefront|catalog|customer-account|bloomco-ui|site-theme|admin|admin-products|admin-manage|admin-dashboard|admin-sidebar|admin-roles|admin-audit|admin-content)\.css|assets/js/(?:script|store-ui|theme|checkout|account|auth|admin|admin-manage|admin-dashboard|admin-content)\.js)$ public/$1 [END]
 RewriteRule ^(images/(?:[a-z0-9_-]+/)*[a-z0-9_.-]+\.(?:avif|gif|jpe?g|png|webp))$ public/$1 [END,NC]
 RewriteRule ^ - [R=404,L]

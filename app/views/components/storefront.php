@@ -55,6 +55,10 @@ function renderCustomerHeader(string $active = '', bool $shopping = false): void
           <?php endforeach; ?>
           </ul>
         </nav>
+        <button type="button" class="store-action store-theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+          <svg class="store-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
+          <svg class="store-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
+        </button>
         <div class="nav-actions">
           <button type="button" class="store-action store-menu-button" id="storeMenuBtn" aria-controls="storeNav" aria-expanded="false" hidden>Menu</button>
           <?php if ($shopping): ?>
@@ -160,8 +164,10 @@ function storeContrastText(string $hex): string
 function renderStorefrontHead(bool $includeCatalog = true): void
 {
     echo '<link rel="icon" type="image/png" sizes="48x48" href="', storeAsset('images/bloomco-favicon.png'), '">';
+    echo '<script src="', storeAsset('assets/js/theme.js'), '"></script>';
     echo '<link rel="stylesheet" href="', storeAsset('assets/css/storefront.css'), '">';
     echo '<link rel="stylesheet" href="', storeAsset('assets/css/bloomco-ui.css'), '">';
+    echo '<link rel="stylesheet" href="', storeAsset('assets/css/site-theme.css'), '">';
     echo '<script src="', storeAsset('assets/js/store-ui.js'), '" defer></script>';
     $variables = [
         '--bg-canvas' => 'color_background',

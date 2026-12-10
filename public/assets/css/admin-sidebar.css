@@ -52,7 +52,7 @@ html { scrollbar-gutter: stable; }
 
 /* Dark mode toggle */
 .ap-theme-toggle {
-  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30;
+  position: relative; flex: none; margin-left: auto;
   display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0;
   border: 1px solid #c9bfc2; border-radius: 50%; background: #fff; color: var(--ink-dark, #231F20);
   box-shadow: 0 6px 24px rgba(67, 37, 47, .2); cursor: pointer;
@@ -63,3 +63,84 @@ html { scrollbar-gutter: stable; }
 .ap-theme-toggle svg:last-child, .ap-theme-toggle[aria-pressed="true"] svg:first-child { display: none; }
 .ap-theme-toggle[aria-pressed="true"] svg:last-child { display: block; }
 @media print { .ap-theme-toggle { display: none; } }
+
+/* ==========================================================================
+   Admin design system refinements (front end only)
+   admin-sidebar.css is the one stylesheet every admin page loads last,
+   so these rules unify the dashboard, catalog, orders and roles screens.
+   ========================================================================== */
+.ap-body {
+  --adm-surface: #fff; --adm-surface-2: #f6eff1; --adm-line: #e4d9dc; --adm-hover: rgba(102, 55, 71, .07);
+  --adm-radius: 18px; --adm-radius-sm: 10px;
+  --adm-shadow: 0 1px 2px rgba(67, 37, 47, .05), 0 6px 20px rgba(67, 37, 47, .06);
+  -webkit-font-smoothing: antialiased;
+}
+.ap-body :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--rose-cta); }
+
+/* Brand: sentence case, theme toggle sits in the same row */
+.ap-brand { gap: .65rem; padding: 0 .25rem .75rem .5rem; border-bottom: 1px solid var(--adm-line); }
+.ap-brand img { width: 2.6rem; height: auto; max-height: 2.4rem; }
+.ap-brand strong { font: 600 1.05rem/1.15 var(--font-serif, Georgia, serif); text-transform: none; letter-spacing: 0; }
+.ap-shell > .ap-sidebar, .ap-topbar, .ap-table-wrap { box-shadow: var(--adm-shadow); }
+.ap-nav a, .ap-nav summary, .ap-side-foot a { font-size: .925rem; }
+.ap-nav a.is-active { font-weight: 600; }
+
+/* Tables: the actions cell was display:flex, which pulled it out of the row
+   and broke the row borders. Keep it a cell and lay its buttons out inline. */
+.ap-table td.ap-actions { display: table-cell; white-space: nowrap; }
+.ap-table td.ap-actions > * { display: inline-flex; vertical-align: middle; }
+.ap-table td.ap-actions > * + * { margin-left: .4rem; }
+.ap-table td.ap-actions > form > * + * { margin-left: .4rem; }
+.ap-table thead th { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-muted, #5F5659); }
+.ap-table tbody tr { transition: background-color .15s; }
+.ap-table tbody tr:hover { background: var(--adm-hover); }
+.ap-table td { font-variant-numeric: tabular-nums; }
+
+/* Links inside admin content (order numbers, "see all") use the brand, not browser blue */
+.ap-main :is(td, p) > a:not([class]) { color: var(--store-plum, #43252F); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.ap-main :is(td, p) > a:not([class]):hover { text-decoration-thickness: 2px; }
+.ad-attn a { border-radius: var(--adm-radius-sm); padding-inline: .5rem; }
+.ad-attn a:hover { background: var(--adm-hover); }
+
+/* Chips and buttons: consistent shape and focus */
+.ap-chip { border-radius: 999px; font-size: .78rem; padding: .22rem .7rem; }
+.ap-btn { transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+.ap-btn-primary:hover { box-shadow: 0 4px 12px rgba(67, 37, 47, .2); }
+.ap-body :is(.ap-btn, .am-icon-btn, .am-switch, .ap-theme-toggle, .ap-search input):focus-visible { outline: 3px solid var(--sage-btn, #61756A); outline-offset: 2px; }
+.ap-search input { min-height: 2.6rem; border-color: var(--adm-line); }
+
+/* Roles page: same heading style and content width as every other admin screen */
+.roles-content { max-width: none; margin: 0; padding: 1.25rem 0 3rem; }
+.roles-section-head h1 { font: 600 1.6rem/1.2 var(--font-serif, Georgia, serif); }
+.roles-section-head h2, .roles-table-heading h2 { font: 600 1.15rem/1.25 var(--font-sans, system-ui, sans-serif); }
+.permission-copy strong { font-size: .95rem; }
+.permission-copy small { font-size: .82rem; line-height: 1.4; }
+.permission-row { padding-block: .8rem; }
+
+/* Dashboard */
+.ad-head h1 { font-weight: 600; }
+.ad-metrics dd { font-variant-numeric: tabular-nums; }
+.ad-best-list li { background: linear-gradient(90deg, #fdeef2, var(--adm-surface)); }
+
+@media (max-width: 900px) {
+  /* Compact, scrollable navigation so the menu no longer fills the first screen */
+  .ap-shell { grid-template-columns: minmax(0, 1fr); }
+  .ap-shell > .ap-sidebar { gap: .6rem; padding: .85rem; min-width: 0; }
+  .ap-brand { padding-bottom: .6rem; }
+  .ap-nav { flex-wrap: nowrap; overflow-x: auto; gap: .3rem; padding-bottom: .25rem; scrollbar-width: thin; }
+  .ap-nav > a, .ap-nav summary { flex: none; padding: .5rem .8rem; white-space: nowrap; font-size: .875rem; border: 1px solid var(--adm-line); }
+  .ap-nav > a.is-active { border-color: transparent; }
+  .ap-nav details { flex: none; }
+  .ap-nav details[open] { flex: 1 0 100%; }
+  .ap-side-foot { gap: .3rem; border-top: 1px solid var(--adm-line); padding-top: .5rem; }
+  .ap-side-foot a { padding: .45rem .75rem; font-size: .875rem; }
+  .ad-metrics > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media screen {
+  html[data-theme="dark"] .ap-body { --adm-hover: rgba(255, 255, 255, .06); }
+  html[data-theme="dark"] .ap-main :is(td, p) > a:not([class]) { color: #f0b9c8; }
+  html[data-theme="dark"] .ap-brand { border-bottom-color: var(--adm-line); }
+  html[data-theme="dark"] .ad-best-list li { background: linear-gradient(90deg, var(--adm-surface-2), var(--adm-surface)); }
+}
+@media (prefers-reduced-motion: reduce) { .ap-table tbody tr, .ap-btn { transition: none; } }

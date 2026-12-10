@@ -13,7 +13,7 @@ const ADMIN_CARD_EDITABLE = ['Pending', 'Confirmed', 'Preparing'];
 function adminOrdersHaveNotes(PDO $pdo): bool
 {
     static $has;
-    return $has ??= (bool)$pdo->query("SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'orders' AND column_name = 'internal_notes'")->fetch();
+    return $has ??= (bool)$pdo->query("SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'orders' AND column_name = 'internal_notes'")->fetch();
 }
 
 function adminOrderId(array $input): int

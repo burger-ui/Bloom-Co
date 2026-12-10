@@ -495,7 +495,7 @@ $placeholders = [
       </header>
       <section class="ad-panel" aria-labelledby="appearanceTitle">
         <h2 id="appearanceTitle">Theme Appearance</h2>
-        <p class="ap-hint">Choose how this dashboard looks. It is saved on this device and does not change what shoppers see.</p>
+        <p class="ap-hint">Choose how BloomCo appears in this browser, including the storefront and dashboard.</p>
         <fieldset class="ad-theme-opts">
           <legend class="ap-sr-only">Theme</legend>
           <label class="ad-theme-opt ad-theme-opt--light">

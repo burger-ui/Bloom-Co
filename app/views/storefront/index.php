@@ -1,3 +1,12 @@
+<?php
+/**
+ * Home page view. Variables are provided by app/controllers/storefront/index.php.
+ *
+ * @var list<array{display_name: string, rating: int|string, comment: string}> $reviews
+ * @var string $reviewNotice
+ * @var array{id?: int, name?: string, email?: string, role?: string}|null $loggedInUser
+ */
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

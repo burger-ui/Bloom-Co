@@ -67,7 +67,7 @@ function renderAdminSidebar(string $active): void
     <!-- Admin theme (light/dark) styles and script live right here, so there are no extra files to upload. -->
     <style>
 /* Dark mode for every admin page. Loaded by renderAdminSidebar().
-   Active when <html data-theme="dark"> (set by admin-theme.js). Screen only, so printing stays light. */
+   Active in the shared site theme. Screen only, so printing stays light. */
 @media screen {
   html[data-theme="dark"],
   html[data-theme="dark"] body.ap-body {
@@ -129,7 +129,7 @@ function renderAdminSidebar(string $active): void
   /* Floating mode button */
   html[data-theme="dark"] .ap-theme-toggle {
     background: linear-gradient(145deg, var(--adm-surface-2), var(--adm-surface));
-    border-color: var(--adm-line); color: #ffd98a; box-shadow: 0 8px 22px rgba(0, 0, 0, .45);
+    border-color: var(--adm-line); color: #ffd98a; box-shadow: none;
   }
 
   /* Theme Appearance cards */
@@ -141,7 +141,6 @@ function renderAdminSidebar(string $active): void
   html[data-theme="dark"] .ap-brand img { background: #fff; border-radius: 8px; padding: 3px; }
 }
 
-.ad-savebar { padding-right: 3.75rem; }
 
 /* ---------- Theme Appearance: cute cards ---------- */
 :root { --cute-font: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); --cute-pink: #e58aa5; --cute-pink-soft: #fde4eb; }
@@ -216,14 +215,14 @@ function renderAdminSidebar(string $active): void
 
 /* ---------- Floating light/dark button: cute ---------- */
 .ap-theme-toggle {
-  width: 3.2rem; height: 3.2rem; border: 2px solid #f3cbd7;
+  width: 2.5rem; height: 2.5rem; border: 1px solid #f3cbd7;
   background: linear-gradient(145deg, #fff, #fde4eb); color: #c0577a;
-  box-shadow: 0 8px 22px rgba(229, 138, 165, .4);
-  transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), box-shadow .2s;
+  box-shadow: none;
+  transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), background-color .2s;
 }
-.ap-theme-toggle:hover { background: linear-gradient(145deg, #fff, #fde4eb); transform: translateY(-3px) rotate(-12deg) scale(1.08); box-shadow: 0 12px 26px rgba(229, 138, 165, .5); }
-.ap-theme-toggle:active { transform: scale(.9); }
-.ap-theme-toggle svg { width: 1.4rem; height: 1.4rem; }
+.ap-theme-toggle:hover { background: linear-gradient(145deg, #fff, #fde4eb); transform: rotate(-12deg) scale(1.06); box-shadow: 0 6px 16px rgba(229, 138, 165, .35); }
+.ap-theme-toggle:active { transform: scale(.92); }
+.ap-theme-toggle svg { width: 1.15rem; height: 1.15rem; }
 
 /* ---------- Dashboard: metrics row + Top 3 best sellers ---------- */
 .ad-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
@@ -245,59 +244,13 @@ function renderAdminSidebar(string $active): void
   html[data-theme="dark"] .ad-best-qty { background: #4a2f3a; color: #f4b8c9; }
 }
     </style>
-    <script>
-(() => {
-  const KEY = 'bloomco-admin-theme';
-  const root = document.documentElement;
-  const media = matchMedia('(prefers-color-scheme: dark)');
-
-  const saved = () => {
-    try { const v = localStorage.getItem(KEY); return v === 'dark' || v === 'light' ? v : null; } catch { return null; }
-  };
-  const store = (value) => {
-    try {
-      if (value === 'system') localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, value);
-    } catch { /* private mode: lasts for this page only */ }
-  };
-  const resolved = () => saved() ?? (media.matches ? 'dark' : 'light');
-
-  function apply() {
-    const theme = resolved();
-    root.dataset.theme = theme;
-    const button = document.getElementById('adminThemeToggle');
-    if (button) {
-      button.setAttribute('aria-pressed', String(theme === 'dark'));
-      const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-      button.title = label;
-      button.setAttribute('aria-label', label);
-    }
-    const choice = saved() ?? 'system';
-    for (const radio of document.querySelectorAll('input[name="adminTheme"]')) radio.checked = radio.value === choice;
-  }
-
-  apply();
-  document.addEventListener('DOMContentLoaded', apply);
-
-  // Delegated, so it works no matter when the button / radios appear on the page.
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element) || !event.target.closest('#adminThemeToggle')) return;
-    store(root.dataset.theme === 'dark' ? 'light' : 'dark');
-    apply();
-  });
-  document.addEventListener('change', (event) => {
-    const radio = event.target;
-    if (radio instanceof HTMLInputElement && radio.name === 'adminTheme') { store(radio.value); apply(); }
-  });
-
-  media.addEventListener('change', () => { if (!saved()) apply(); });
-  window.addEventListener('storage', (event) => { if (event.key === KEY) apply(); });
-})();
-    </script>
     <aside class="ap-sidebar" aria-label="Admin navigation">
       <div class="ap-brand">
         <img src="<?= siteEscape($logo) ?>" alt="" width="52" height="42" />
         <strong>Admin Dashboard</strong>
+        <button type="button" class="ap-theme-toggle" id="adminThemeToggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" hidden>
+          <?= adminIcon('moon') ?><?= adminIcon('sun') ?>
+        </button>
       </div>
       <nav class="ap-nav">
         <?php foreach ($links as $key => [$href, $icon, $label, $soon]): ?>
@@ -321,8 +274,5 @@ function renderAdminSidebar(string $active): void
         <a class="ap-logout" href="logout.php"><?= adminIcon('logout') ?> Logout</a>
       </div>
     </aside>
-    <button type="button" class="ap-theme-toggle" id="adminThemeToggle" aria-pressed="false" aria-label="Dark mode" title="Dark mode">
-      <?= adminIcon('moon') ?><?= adminIcon('sun') ?>
-    </button>
     <?php
 }
